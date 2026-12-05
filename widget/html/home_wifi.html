@@ -175,6 +175,10 @@ function gettimiestr() {
                             window.clearInterval(wifi);
                             zt=1;
                         }
+                        else {
+                            // Unofficial build: say what is still being waited for.
+                            $("#text_text").text(lang==0 ? "WiFi已连接，等待设备连接云服务器... ("+I+")" : "Wi-Fi connected. Waiting for the inverter to reach the cloud server... ("+I+")");
+                        }
 
                     }}
                 if(I>15){
@@ -223,7 +227,7 @@ function gettimiestr() {
                 //msg('error'+result.sucessen);
             }
         });
-        if(I>15){ window.clearInterval(wifi);}
+        if(I>120){ window.clearInterval(wifi); if(zt!=1){ $("#imgzt").css("display","none"); $("#text_text").text(lang==0 ? "设备未能连接云服务器，请返回重试" : "The inverter did not report a cloud server connection. Go back and try again."); } }
     }
 
 
