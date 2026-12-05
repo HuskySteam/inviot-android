@@ -144,7 +144,10 @@ var zt='';
 function gettimiestr() {
     var  wifi = window.setInterval(wifi_getstate, 1500);
     var I = 0;
+    var asking = false;   // unofficial build: one question to the inverter at a time
     function wifi_getstate() {
+        if (asking) { return; }
+        asking = true;
         var obj = $api.getStorage('wifidate');
         var ssid = obj.SSid_name;
         var pw = obj.wifi_pw;
@@ -154,6 +157,8 @@ function gettimiestr() {
             data:{"SSID":ssid,
                 "PSK":pw,},
             dataType:"json",
+            timeout:25000,
+            complete:function() { asking = false; },
             success:function(result) {
                 I=I+1;
                 if (result.intelnetstate=='1'){

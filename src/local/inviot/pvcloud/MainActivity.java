@@ -96,6 +96,8 @@ public class MainActivity extends Activity {
     private static final String LOCAL_TEST = "http://192.168.4.1/readdata";
 
     private final ExecutorService io = Executors.newCachedThreadPool();
+    /** The inverter's small web server falls over when asked several things at once. */
+    private final ExecutorService inverterIo = Executors.newSingleThreadExecutor();
     private ConnectivityManager cm;
     private ConnectivityManager.NetworkCallback wifiWatch;
     private volatile Network wifiNet;
@@ -587,7 +589,13 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void http(int id, String method, String url, String headersJson, String body,
                 int timeoutMs) {
-            io.execute(() -> {
+            boolean inverter = false;
+            try {
+                inverter = isPrivateAddress(new URL(url).getHost());
+            } catch (Exception ignored) {
+                // request() reports the bad address
+            }
+            (inverter ? inverterIo : io).execute(() -> {
                 String result = request(method, url, headersJson, body, timeoutMs);
                 ui(() -> page.web.evaluateJavascript(
                         "window.__uzHttpDone&&__uzHttpDone(" + id + "," + result + ")", null));

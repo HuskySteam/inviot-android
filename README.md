@@ -23,6 +23,8 @@ It installs next to the original app, under its own name
 - Phones set to a language other than Chinese or English use English.
 - The Wi-Fi setup page waits up to three minutes (was about 25 seconds) for
   the inverter to reach the cloud server, and says what it is waiting for.
+- The app asks the inverter one thing at a time; its small web server drops
+  the connection when several requests pile up.
 - In local mode the app stays on the inverter's Wi-Fi hotspot even though that
   hotspot has no internet.
 
