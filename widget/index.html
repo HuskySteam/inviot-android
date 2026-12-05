@@ -1,0 +1,189 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width,initial-scale=1.0"/>
+<meta name="format-detection" content="telephone=no,email=no,date=no,address=no">
+<title>欢迎使用</title>
+<link rel="stylesheet" type="text/css" href="css/aui.css" />
+<link rel="stylesheet" href="css/index.css" />
+
+</head>
+<body>
+<header class="aui-bar aui-bar-nav headerIndex" id="header">
+    <h2 data-lang="index.t">欢迎使用</h2>
+</header>
+<section class="aui-content-padded">
+
+    <div class="aui-card-list monitorList">
+        <div class="aui-card-list-content">
+            <div class="monitorDiv">
+                <h2 data-lang="index.h2">远程监控</h2>
+                <h3 data-lang="index.h3">监控远程设备</h3>
+            </div>
+        </div>
+        <div class="aui-card-list-footer">
+          <!--<span tapmode onclick="adate()">进入</span>-->
+           <span tapmode onclick="ifHost()" data-lang="index.button">进入</span>
+        </div>
+    </div>
+    <div class="aui-card-list monitorList monitorList1">
+        <div class="aui-card-list-content">
+            <div class="monitorDiv">
+                <h2 data-lang="index.Local">本地监控</h2>
+                <h3 data-lang="index.Monitoring">监控本地设备</h3>
+            </div>
+        </div>
+        <div class="aui-card-list-footer">
+            <span tapmode onclick="ifloc()" data-lang="index.button">进入</span>
+<!--            <span tapmode onclick="openwindow('home_win','html/local/home_win.html')">进入</span>-->
+        </div>
+    </div>
+    <div class="aui-card-list monitorList monitorList2">
+        <div class="aui-card-list-content">
+            <div class="monitorDiv">
+                <h2 data-lang="index.help">帮助文档</h2>
+                <h3 data-lang="index.setup">设置说明参数</h3>
+            </div>
+        </div>
+        <div class="aui-card-list-footer">
+            <span tapmode onclick="openwindow('help_win','html/help_win.html')" data-lang="index.button">进入</span>
+        </div>
+    </div>
+
+</section>
+
+</div>
+</body>
+
+<script type="text/javascript" src="./script/jquery-1.8.0.min.js"></script>
+<script type="text/javascript" src="./script/api.js"></script>
+<script type="text/javascript" src="./script/mui.min.js"></script>
+<script type="text/javascript" src="./script/index.js"></script>
+<script type="text/javascript" src="./script/layer/layer.js"></script>
+<script type="text/javascript" src="./script/jquery.i18n.properties-1.0.9.js"></script>
+<script type="text/javascript">
+
+    apiready = function() {
+        api.parseTapmode();
+        var header = $api.byId('header');
+        $api.fixStatusBar(header);
+        var headerPos = $api.offset(header);
+        $api.setStorage('com_headheight',headerPos.h);
+
+        //手机状态栏样式  默认黑色 dark  白色light
+        api.setStatusBarStyle({
+            style: 'light'
+        });
+    };
+
+    function ifloc() {
+        var en='Local Mode Requirement Wire Connecting Device Hotspots';
+        var zh='本地模式,需要先连接设备热点';
+        var tmp;
+        if (lang==0){
+            tmp=zh;
+        }else {tmp=en}
+        jQuery.ajax({
+            url:locHOst+'/readdata',
+            dataType:"json",
+            timeout:2000,
+            type:"get",
+            success: function(data){
+                openwindow('home_win','html/local/home_win.html')
+            },
+            error: function(XMLHttpRequest, textStatus, errorThrown){
+                //alert(XMLHttpRequest.status); //查看请求状态
+                //调用失败代码
+                layer.msg(tmp,{icon: 5,time:10000});
+            }
+        });
+
+    }
+    function ifHost() {
+        var en='Internet mode needs to be networked first';
+        var zh='互联网模式需要先联网';
+        var tmp;
+        if (lang==0){
+            tmp=zh;
+        }else {tmp=en}
+        jQuery.ajax({
+            url:Host+'/datetime.php',
+            dataType:"json",
+            timeout:2000,
+            type:"get",
+            success: function(data){
+                openwindow('home_login','html/home_login.html')
+            },
+            error: function(XMLHttpRequest, textStatus, errorThrown){
+                //alert(XMLHttpRequest.status); //查看请求状态
+                //调用失败代码
+                layer.msg(tmp,{icon: 5,time:10000});
+            }
+        });
+
+    }
+
+    var language_pack = {
+        now_lang : 0, // 0:ch,1:en
+        loadProperties : function(new_lang){
+            var self = this;
+            var tmp_lang = '';
+            if(new_lang == 0){
+                tmp_lang = 'zh';
+                $('body').removeClass('en').addClass('zh');
+            }else{
+                tmp_lang = 'en';
+                $('body').removeClass('zh').addClass('en');
+            }
+            jQuery.i18n.properties({//加载资浏览器语言对应的资源文件
+                name: 'strings', //资源文件名称
+                path:'language/', //资源文件路径
+                language: tmp_lang,
+                cache: false,
+                mode:'map', //用Map的方式使用资源文件中的值
+                callback: function() {//加载成功后设置显示内容
+                    for(var i in $.i18n.map){
+                        $('[data-lang="'+i+'"]').text($.i18n.map[i]);
+                    }
+                    document.title = $.i18n.map['string_title'];
+                }
+            });
+            self.now_lang = new_lang;
+        }
+    };
+    $(document).ready(function(){
+        // language_pack.loadProperties(0);
+       var type =$api.getStorage('language');
+
+        // if ($api.getStorage('language') ==null) {
+        //     language('chinese',true);
+        //
+        // }else {
+        //
+        // }
+        var type =$api.getStorage('language');
+        if(type.name=='english'&& type.lei==true){
+            language_pack.loadProperties(1);//英文
+        };
+        if(type.name=='chinese'&& type.lei==true){
+            language_pack.loadProperties(0);//中文
+        };
+
+
+        // $('#J_lang_switch').click(function(){
+        //     var new_lang;
+        //     if(language_pack.now_lang == 0){
+        //         new_lang = 1;
+        //     }else{
+        //         new_lang = 0;
+        //     }
+        //     language_pack.loadProperties(new_lang);
+        // });
+    });
+
+
+</script>
+
+
+</html>

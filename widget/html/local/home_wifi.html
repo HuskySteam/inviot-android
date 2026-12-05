@@ -1,0 +1,134 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width,initial-scale=1.0"/>
+<meta name="format-detection" content="telephone=no,email=no,date=no,address=no">
+<title>设置WIFI</title>
+<link rel="stylesheet" type="text/css" href="../../css/aui.css" />
+<link rel="stylesheet" href="../../css/index.css" />
+</head>
+<body>
+<header class="aui-bar aui-bar-nav " id="header">
+    <!--<a class="aui-pull-left aui-btn" tapmode onclick="closeWin()"><img src="../../image/ico6.png" />返回</a>-->
+    <div class="aui-title"></div>
+</header>
+<section class="aui-content">
+
+    <div class="box" id="netSet" >
+     <img src="../../image/loading_more.gif" />
+             <div class="boxtext">
+            <a style="font-size: 0.7rem;color:#1a1f21" id="text_text"> 系统设置中.... </a>
+        </div>
+    </div>
+    <div class="box" id="NetOK" style="display:none" >
+        <img src="../../image/OK.png" />
+        <div class="boxtext">
+            <a style="font-size: 0.7rem;color:#1a1f21" id="text_OK">系统设置完成</a>
+        </div>
+    </div>
+    <!--<div>-->
+    <!--<button onclick="regmachi('0314851415314851415')">点击这里</button>-->
+  <!--</div>-->
+</section>
+<!-- 退出 -->
+<!--<div  class="footerBtn" id="wancheng" style="display: none" ><span>注册设备</span></div>-->
+<div  class="footerBtn" id="wancheng" style="display: none" onclick="retmachitime()" ><span>注册设备</span></div>
+
+</body>
+<script type="text/javascript" src="../../script/jquery-1.8.0.min.js"></script>
+<script type="text/javascript" src="../../script/jquery.min.js"></script>
+<script type="text/javascript" src="../../script/api.js"></script>
+<script type="text/javascript" src="../../script/layer/layer.js"></script>
+<script type="text/javascript" src="../../script/mui.min.js"></script>
+<script type="text/javascript" src="../../script/index.js"></script>
+<script type="text/javascript">
+var regzt='';
+    apiready = function() {
+        api.parseTapmode();
+	    var header = $api.byId('header');
+	    $api.fixStatusBar(header);
+	    var headerPos = $api.offset(header);
+	    var body_h = api.winHeight;
+        var exit = $api.byId('exit');
+        $api.fixTabBar(exit);
+
+    };
+    function retmachitime() {
+        document.getElementById("wancheng").setAttribute("disabled", true);
+        document.getElementById("wancheng").setAttribute("class","exitBut");
+        var regtime=window.setInterval(refreshCount,5000);
+        function refreshCount() {
+            if(regzt=='1'){
+            document.getElementById("wancheng").setAttribute("disabled", false);
+            document.getElementById("wancheng").setAttribute("class","footerBtn");
+             openwindow('home_win','../../html/home_win.html');
+             closeWin();
+                window.clearInterval(regtime);
+            }
+            else {
+             regmachi()
+            }
+
+        }
+
+    }
+
+   function regmachi() {
+//       var wifitest = {};
+//       wifitest.P='e10adc3949ba59abbe56e057f20f883e';
+//       wifitest.L='6b3de2b52acbc849fe4eb67737f662ab';
+//       wifitest.email='1@qq.com';
+//       wifitest.id='1';
+//
+//       $api.setStorage('cook',wifitest);
+       window.clearInterval(regtime);
+       $("#netSet").css("display",'block');
+       $("#NetOK").css("display","none");
+       $("#text_text").text("注册设备中....");
+       var obj = $api.getStorage('cook');
+       var obj1 = $api.getStorage('wifidate');
+       var id = obj1.cpuid;
+       var user = obj.email;
+       var userid = obj.id;
+       var P=obj.p;
+       var t1=id.substring(2,13);
+       var p2=P.substring(2,24);
+       var p4=$.md5(user+userid);
+       var K=$.md5(user+userid+id+P+p2+t1+p4);
+       $.ajax({
+           type: "get",//方法类型
+           url:locHOst+'/reg?',
+           data:{"cid":id,
+               "id":userid,
+               "user":user,
+               "p":P,
+               "K":K},
+           dataType:"json",
+           success:function(result) {
+               if(result.sucess=='OK'){
+
+                   $("#netSet").css("display",'none');
+                   $("#NetOK").css("display","block");
+                   $("#text_text").text("设备注册完成");
+                   regzt='1';
+               }
+               else {
+                   msg(result.sucessen);
+               }
+           },
+           error:function (result) {
+               msg('error'+result.sucessen);
+           }
+
+       });
+
+   }
+    wifitime=window.setInterval(refreshCount,5000);
+    function refreshCount() {
+         wifi_getstate();
+    }
+
+</script>
+
+</html>

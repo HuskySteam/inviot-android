@@ -1,0 +1,270 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width,initial-scale=1.0"/>
+<meta name="format-detection" content="telephone=no,email=no,date=no,address=no">
+<title>MPPT控制器设置</title>
+<link rel="stylesheet" type="text/css" href="../css/aui.css" />
+<link rel="stylesheet" href="../css/index.css" />
+<!-- 日期时间 -->
+<link rel="stylesheet" href="../css/mui.min.css" />
+<link rel="stylesheet" href="../css/mui.picker.min.css" />
+</head>
+<body>
+<section class="aui-content contentTwo">
+    <div class="divFour">
+        <ul class="aui-list aui-list-in setUpItem">
+            <li class="aui-list-item  aui-list-item-arrow">
+                <div class="aui-list-item-inner">
+                    <div class="aui-list-item-title" data-lang="controller.bt">电池类型</div>
+                    <div class="aui-list-item-right"><span class="batteryType" id="batteryType" data-lang="controller.ST">请选择类型</span></div>
+                </div>
+            </li>
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner aui-list-item-inner1">
+                    <div class="aui-list-item-title" data-lang="controller.BQ">电池数量</div>
+                    <div class="aui-list-item-right" >
+                        <input class="controText" type="text" id="mppt-dianchishu" readonly="readonly" onfocus="edit(this)"  data-i18n-placeholder="controller.Better" />
+                    </div>
+                </div>
+            </li>
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner aui-list-item-inner1">
+                    <div class="aui-list-item-title" data-lang="controller.Charging">充电电压</div>
+                    <div class="aui-list-item-right" >
+                      <input class="controText" type="text" id="mppt-chongdiandianya" readonly="readonly" onfocus="edit(this)"  data-i18n-placeholder="controller.inputCharging" />
+                    </div>
+                </div>
+            </li>
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner aui-list-item-inner1">
+                    <div class="aui-list-item-title" data-lang="controller.Charging.Current">充电电流</div>
+                    <div class="aui-list-item-right" >
+                      <input class="controText" type="text" id="mppt-chongdiandianliu" readonly="readonly" onfocus="edit(this)"  data-i18n-placeholder="controller.input.A" />
+                    </div>
+                </div>
+            </li>
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner aui-list-item-inner1">
+                    <div class="aui-list-item-title" data-lang="controller.Bat.High">过压保护电压</div>
+                    <div class="aui-list-item-right" >
+                        <input class="controText" type="text" id="mppt-guoyabaohu" readonly="readonly" onfocus="edit(this)" data-i18n-placeholder="controller.input.v"  />
+                    </div>
+                </div>
+            </li>
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner aui-list-item-inner1">
+                    <div class="aui-list-item-title" data-lang="controller.Volt.Restore">过压恢复电压</div>
+                    <div class="aui-list-item-right" >
+                        <input class="controText" type="text" id="mppt-guoyahuifu" readonly="readonly" onfocus="edit(this)"  data-i18n-placeholder="controller.input.v" />
+                    </div>
+                </div>
+            </li>
+            <li class="aui-list-ite">
+                <div class="aui-list-item-inner aui-list-item-inner1">
+                    <div class="aui-list-item-title" data-lang="controller.BLVL">低压保护电压</div>
+                    <div class="aui-list-item-right" >
+                        <input class="controText" type="text" id="mppt-diyabaohu" readonly="readonly" onfocus="edit(this)"   data-i18n-placeholder="controller.input.v" />
+                    </div>
+                </div>
+            </li>
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner aui-list-item-inner1">
+                    <div class="aui-list-item-title" data-lang="controller.BLVR">低压恢复电压</div>
+                    <div class="aui-list-item-right" >
+                        <input class="controText" type="text" id="mppt-diyahuifudianya" readonly="readonly" onfocus="edit(this)"  data-i18n-placeholder="controller.input.v" />
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div class="titleTwo" data-lang="controller.dcOC">直流输出控制</div>
+    <div class="divFour">
+        <ul class="aui-list aui-list-in controllerList">
+            <!--<li class="aui-list-item">-->
+                <!--<div class="aui-list-item-inner">-->
+                    <!--<div class="aui-list-item-title">常开</div>-->
+                    <!--<div class="aui-list-item-right">-->
+                        <!--<input type="checkbox" class="aui-switch aui-switch-success aui-pull-right changkai" id="changkai" checked>-->
+                    <!--</div>-->
+                <!--</div>-->
+            <!--</li>-->
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner">
+                    <div class="aui-list-item-title" data-lang="controller.OnOff">常开/常关</div>
+                    <div class="aui-list-item-right">
+                        <input type="checkbox" class="aui-switch aui-switch-success aui-pull-right changguan"id="changguan" checked/>
+                    </div>
+                </div>
+            </li>
+
+        </ul>
+    </div>
+    <div class="divFour">
+        <ul class="aui-list aui-list-in setUpItem">
+            <li class="aui-list-item  aui-list-item-arrow " id="timeBtn"  data-options='{"type":"time"}'>
+                <div class="aui-list-item-inner">
+                    <div class="aui-list-item-title" data-lang="controller.Output.T">输出开启定时</div>
+                    <div class="aui-list-item-right">
+                    <button id="timeBtnx" class="timeBtn" data-lang="controller.Select.time">请选择时间</button>
+                   </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+
+    <div class="divFour">
+        <ul class="aui-list aui-list-in setUpItem">
+            <li class="aui-list-item  aui-list-item-arrow " id='timeBtn1' data-options='{"type":"time"}'>
+                <div class="aui-list-item-inner">
+                    <div class="aui-list-item-title" data-lang="controller.Output.offT">输出关闭定时</div>
+                    <div class="aui-list-item-right" >
+                     <button id="timeBtn1x"  class="timeBtn" data-lang="controller.Select.time">请选择时间</button>
+
+                    </div>
+                </div>
+
+
+            </li>
+        </ul>
+    </div>
+
+    <div class="divFour">
+        <ul class="aui-list aui-list-in setUpItem">
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner aui-list-item-inner1">
+                    <div class="aui-list-item-title" data-lang="controller.Warning">告警音开启/关闭</div>
+                    <div class="aui-list-item-right">
+                        <!--<span class="warningSound" id="warningSound">请选择</span>-->
+                        <input type="checkbox" class="aui-switch aui-switch-success aui-pull-right systemshengyin" id="systemshengyin" checked/>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+
+
+
+</section>
+<!--<div class="footerBtn"><span>保存配置数据</span></div>-->
+</body>
+<script type="text/javascript" src="../script/jquery-1.8.0.min.js"></script>
+<script type="text/javascript" src="../script/jquery.min.js"></script>
+<script type="text/javascript" src="../script/api.js"></script>
+<script type="text/javascript" src="../script/index.js"></script>
+<script type="text/javascript" src="../script/layer/layer.js"></script>
+<script type="text/javascript" src="../script/cr.js"></script>
+<script type="text/javascript" src="../script/mui.min.js"></script>
+<script type="text/javascript" src="../script/mui.picker.min.js"></script>
+<script type="text/javascript" src="../script/jquery.i18n.properties-1.0.9.js"></script>
+
+<script type="text/javascript">
+     apiready = function() {
+        var user= $api.getStorage(key);
+        var a=user.id;
+         Apush(a)
+      //  ASetList(a);
+    }
+</script>
+<!-- 日期时间 -->
+<script type="text/javascript">
+ (function($) {
+        $.init();
+        var result = $('#timeBtnx')[0];
+        var btns = $('#timeBtn');
+            btns.each(function(i, btn) {
+            btn.addEventListener('tap', function() {
+                var _self = this;
+                if(_self.picker) {
+                    _self.picker.show(function (rs) {
+                        result.innerText = rs.h.text+':'+rs.i.text;
+                        var user= $api.getStorage(key);
+                        var postid=user.id;
+                        var tmp=datestr('01D02D',rs.h.text,rs.i.text)
+                         ajaxpost(postid,tmp);
+
+                        _self.picker.dispose();
+                        _self.picker = null;
+                    });
+                } else {
+                    var optionsJson = this.getAttribute('data-options') || '{}';
+                    var options = JSON.parse(optionsJson);
+                    var id = this.getAttribute('id');
+                     _self.picker = new $.DtPicker(options);
+                    _self.picker.show(function(rs) {
+                      result.innerText = rs.h.text+':'+rs.i.text;
+                        var user= $api.getStorage(key);
+                        var postid=user.id;
+                        var tmp=datestr('01D02D',rs.h.text,rs.i.text)
+                        ajaxpost(postid,tmp);
+                        _self.picker.dispose();
+                        _self.picker = null;
+                    });
+                }
+
+            }, false);
+        });
+
+
+    })(mui);
+ (function($) {
+     $.init();
+     var result = $('#timeBtn1x')[0];
+     var btns = $('#timeBtn1');
+
+     btns.each(function(i, btn) {
+     btn.addEventListener('tap', function() {
+             var _self = this;
+             if(_self.picker) {
+                 _self.picker.show(function (rs) {
+                   result.innerText = rs.h.text+':'+rs.i.text;
+                    var user= $api.getStorage(key);
+                   var postid=user.id;
+                     var tmp=datestr('01D02E',rs.h.text,rs.i.text)
+                       ajaxpost(postid,tmp);
+                     _self.picker.dispose();
+                     _self.picker = null;
+                 });
+             } else {
+                 var optionsJson = this.getAttribute('data-options') || '{}';
+                 var options = JSON.parse(optionsJson);
+                 var id = this.getAttribute('id');
+                 /*
+                  * 首次显示时实例化组件
+                  * 示例为了简洁，将 options 放在了按钮的 dom 上
+                  * 也可以直接通过代码声明 optinos 用于实例化 DtPicker
+                  */
+                 _self.picker = new $.DtPicker(options);
+                 _self.picker.show(function(rs) {
+                     /*
+                      * rs.value 拼合后的 value
+                      * rs.text 拼合后的 text
+                      * rs.y 年，可以通过 rs.y.vaue 和 rs.y.text 获取值和文本
+                      * rs.m 月，用法同年
+                      * rs.d 日，用法同年
+                      * rs.h 时，用法同年
+                      * rs.i 分（minutes 的第二个字母），用法同年
+                      */
+//                     var a= rs.d.text+rs.h.text+rs.i.text;
+                     result.innerText=rs.h.text+':'+rs.i.text;
+                     var user= $api.getStorage(key);
+                     var postid=user.id;
+                     var tmp=datestr('01D02E',rs.h.text,rs.i.text)
+                     ajaxpost(postid,tmp);
+                     _self.picker.dispose();
+                     _self.picker = null;
+                 });
+             }
+
+         }, false);
+     });
+
+ })(mui);
+
+
+
+</script>
+</html>

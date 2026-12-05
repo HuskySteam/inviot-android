@@ -1,0 +1,167 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width,initial-scale=1.0"/>
+<meta name="format-detection" content="telephone=no,email=no,date=no,address=no">
+<title>菜单</title>
+<link rel="stylesheet" type="text/css" href="../css/aui.css" />
+<link rel="stylesheet" href="../css/index.css" />
+</head>
+<body>
+<header class="aui-bar aui-bar-nav menuHeader" id="header">
+
+    <div class="aui-pull-left aui-btn" tapmode onclick="back()">
+
+       <img src="../image/ico6.png"><a data-lang="menu.win.B">返回</a>
+    </div>
+
+<!-- <a class="aui-pull-left aui-btn" tapmode onclick="back()" data-lang="menu.win.B"><img src="../image/ico6.png">返回</a>-->
+
+    <div class="headerPic">
+        <img src="../image/pic.png" />
+        <!--<h4>可乐</h4>-->
+        <p id="loginuser"></p>
+    </div>
+</header>
+
+
+
+<section class="aui-content contentTwo">
+    <div class="divFour" id="inputBox">
+         <ul class="aui-list aui-list-in setUpItem controllerList">
+                <li class="aui-list aui-list-item aui-list-item-middle menuList">
+                    <div class="aui-media-list-item-inner" id="promptBtn" tapmode onclick="openwindow('setUpWifi','setUpWifi_frame.html')"/>
+                        <div class="aui-media-list-item-inner" >
+                            <div class="aui-list-item-media">
+                                <img src="../image/ico7.png" class="aui-img-round aui-list-img-sm">
+                            </div>
+                            <div class="aui-list-item-inner" data-lang="menu.win.net">
+                                联网设置
+                            </div>
+                        </div>
+                </li>
+<!--             <li class="aui-list aui-list-item aui-list-item-middle menuList">-->
+<!--                 <div class="aui-media-list-item-inner" id="Changepss" tapmode onclick="openwindow('Change','Change_password.html')"/>-->
+<!--                 <div class="aui-media-list-item-inner" >-->
+<!--                     <div class="aui-list-item-media">-->
+<!--                         <img src="../image/codeimg.png" class="aui-img-round aui-list-img-sm">-->
+<!--                     </div>-->
+<!--                     <div class="aui-list-item-inner" data-lang="menu.win.pass">-->
+<!--                         更改密码-->
+<!--                     </div>-->
+<!--                 </div>-->
+<!--             </li>-->
+            <li class="aui-list aui-list-item aui-list-item-middle menuList">
+                <div class="aui-media-list-item-inner" id="promptn" tapmode onclick=""/>
+                <div class="aui-media-list-item-inner" >
+                    <div class="aui-list-item-media">
+                        <img src="../image/resizeApi1.png" class="aui-img-round aui-list-img-sm">
+                    </div>
+                    <div class="aui-list-item-inner">
+                        <div class="aui-list-item-title">中文设置</div>
+                        <div style="width:10px;"></div>
+                        <div class="aui-list-item-right">
+                         <input type="radio" class="aui-radio" id="chinese">
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="aui-list aui-list-item aui-list-item-middle menuList">
+                <div class="aui-media-list-item-inner" id="prompttn" tapmode onclick=""/>
+                <div class="aui-media-list-item-inner" >
+                    <div class="aui-list-item-media">
+                        <img src="../image/resizeApi.png" class="aui-img-round aui-list-img-sm">
+                    </div>
+                    <div class="aui-list-item-inner">
+                        <div class="aui-list-item-title">english</div>
+                        <div style="width:22px;"></div>
+                        <div class="aui-list-item-right">
+                        <input type="radio" class="aui-radio"  id="english">
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+</section>
+
+
+
+<div id="exit" class="footerBtn exitBut" href="javascript:void (0);" tapmode  onclick="exit()"><span data-lang="menu.win.user">切换账号</span></div>
+<!--<div id="exit" class="exitBut"><span>退出</span></div>-->
+</body>
+<script type="text/javascript" src="../script/jquery-1.8.0.min.js"></script>
+<script type="text/javascript" src="../script/jquery.min.js"></script>
+<script type="text/javascript" src="../script/api.js"></script>
+<script type="text/javascript" src="../script/mui.min.js"></script>
+<script type="text/javascript" src="../script/layer/layer.js"></script>
+<script type="text/javascript" src="../script/index.js"></script>
+<script type="text/javascript" src="../script/jquery.i18n.properties-1.0.9.js"></script>
+<script type="text/javascript">
+    apiready = function() {
+        api.parseTapmode();
+	    var header = $api.byId('header');
+	    $api.fixStatusBar(header);
+	    var headerPos = $api.offset(header);
+	    var body_h = api.winHeight;
+        if ($api.getStorage('cook') !=null) {
+            var obj = $api.getStorage('cook');
+            var user = obj.email;
+            $("#loginuser").text(user);
+        }
+        var exit = $api.byId('exit');
+        $api.fixTabBar(exit);
+        var exitPos_h = $api.offset(exit).h;
+        $("section").css({'padding-top':headerPos.h,'padding-bottom':exitPos_h});
+};
+function back() {
+    clearInterval(time);
+    //$api.rmStorage('cook');
+    closeWinname('home_login');
+   // closeWinname('home_frame');
+    openwindow('home_win','./home_win.html');
+}
+
+
+
+    onload=function(){
+         var english=document.getElementById("english");
+         var chinese=document.getElementById("chinese");
+            english.onclick=function(){
+             if(english.checked==true){
+                 language_pack.loadProperties(1);//英文
+                 language('english',english.checked);
+                 chinese.checked=false;
+                 api.rebootApp();
+
+             }else{
+                english.checked=false;
+            }
+        }
+        chinese.onclick=function(){
+        if(chinese.checked==true){
+            language_pack.loadProperties(0);//中文
+            language('chinese',chinese.checked);
+            english.checked=false;
+            api.rebootApp();
+            // var user= $api.getStorage('language');
+        }else{
+            chinese.checked=false;
+        }}
+        var type =$api.getStorage('language');
+        if(type.name=='english'){
+         english.checked=true;
+        }
+        if(type.name=='chinese'){
+            chinese.checked=true;
+        }
+    }
+
+    function f() {
+        $api.rmStorage('language');
+    }
+</script>
+
+</html>

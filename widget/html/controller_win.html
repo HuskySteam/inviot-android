@@ -1,0 +1,60 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width,initial-scale=1.0"/>
+<meta name="format-detection" content="telephone=no,email=no,date=no,address=no">
+<title>控制器实时参数详情</title>
+<link rel="stylesheet" type="text/css" href="../css/aui.css" />
+<link rel="stylesheet" href="../css/index.css" />
+</head>
+<body>
+<header class="aui-bar aui-bar-nav headerDiv" id="header">
+<!--    <a class="aui-pull-left aui-btn" tapmode onclick="closeWin()"><img src="../image/ico6.png" />返回</a>-->
+
+    <div class="aui-pull-left aui-btn" tapmode onclick="closeWin()">
+
+        <img src="../image/ico6.png"><a data-lang="menu.win.B">返回</a>
+    </div>
+    <div class="aui-title" data-lang="inverter.real-time">实时数据</div>
+    <a class="aui-pull-right aui-btn setUp" tapmode onclick="openwindow('controllerShezhi_win','controllerShezhi_win.html',closetime())"><img src="../image/ico8.png" /></a>
+</header>  
+</body>
+<script type="text/javascript" src="../script/jquery-1.8.0.min.js"></script>
+<script type="text/javascript" src="../script/jquery.min.js"></script>
+<script type="text/javascript" src="../script/api.js"></script>
+<script type="text/javascript" src="../script/index.js"></script>
+<script type="text/javascript" src="../script/jquery.i18n.properties-1.0.9.js"></script>
+<script type="text/javascript">
+    function closetime() {
+        setTimeout(function () {
+            api.closeWin();
+           // api.closeframe();
+        },1000);
+    }
+    apiready = function() {
+
+        api.parseTapmode();
+	    var header = $api.byId('header');
+	    $api.fixStatusBar(header);
+	    var headerPos = $api.offset(header);
+	    var body_h = api.winHeight;
+
+		api.openFrame({
+            name: 'controller_frame',
+            url: 'controller_frame.html',
+            bounces: true,
+            rect: {
+                x: 0,
+                y: headerPos.h,
+                w: 'auto',
+                h: body_h - headerPos.h
+            }
+        });
+
+
+    };
+
+</script>
+
+</html>

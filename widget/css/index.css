@@ -1,0 +1,143 @@
+:-moz-placeholder { /* Mozilla Firefox 4 to 18 */
+    color: #999; opacity:1;
+}
+::-moz-placeholder { /* Mozilla Firefox 19+ */
+    color: #999;opacity:1;
+}
+input:-ms-input-placeholder,
+textarea:-ms-input-placeholder{
+    color: #999;opacity:1;
+}
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder{
+    color: #999;opacity:1;
+}
+body{ background: #f7f8fa; }
+/*.hide{ display: none; }*/
+.aui-bar-nav{ background: #1aa1fc;background: linear-gradient(to right,#1eb9fa,#3b8dfe); }
+.divOne{ background: #fff; margin-top: 0.5rem;}
+.divTwo{ background: #fff; margin-top: 0;}
+.divThree{ padding:  0.7rem; background: #fff; margin-top: 0.4rem;}
+.divFour{ padding: 0 0.7rem; background: #fff; margin-bottom: 0.5rem;}
+.aui-row-padded [class*=aui-col-xs-]{ padding: 0 0.25rem;}
+.aui-card-list-footer{ color: #999;}
+.aui-card-list-header{color: #666; min-height: initial; height: auto; line-height: 1.2rem; padding: 0.5rem 0.7rem;}
+.aui-card-list-content img, .aui-card-list-content-padded img,.aui-list .aui-list-item-media img{ border-radius: 0.25rem;}
+/*header*/
+.headerIndex.aui-bar-nav{ height: 3rem;  line-height: 3rem;}
+.headerIndex.aui-bar-nav h2{ text-align: left; padding: 0 0.7rem; font-size: 1.5rem; }
+.aui-bar-nav .aui-btn{ font-size: 0.8rem; padding: 0 0 0 0.7rem; background: none;}
+.aui-bar-nav .aui-btn img{ display: block; width: 1rem; height: auto; }
+.aui-bar-nav .aui-btn.setUp{ padding-right: 0.7rem; padding-left: 0 }
+/*********************欢迎使用监控*********************/
+.aui-content-padded{ margin-top: 0; margin-bottom: 0;}
+.monitorList{ border-radius: 0.5rem; margin-bottom: 0; margin-top: 1.25rem; overflow: hidden; box-shadow: 0 0.4rem 0.8rem rgba(175,213,231,0.35); }
+.monitorList .monitorDiv{ padding: 2.2rem 0 1.75rem 4.25rem; background: url(../image/ico1.png) 1.625rem 2.5rem no-repeat; background-size: 2.1rem auto;}
+.monitorList1 .monitorDiv{  background: url(../image/ico2.png) 1.625rem 2.5rem no-repeat; background-size: 2.1rem auto;}
+.monitorList2 .monitorDiv{  background: url(../image/ico27.png) 1.625rem 2.5rem no-repeat; background-size: 2.1rem auto;}
+.monitorList .monitorDiv h3{ line-height: 1.1rem; font-size: 0.7rem; color: #9b9b9b }
+.monitorList .aui-card-list-footer{ background: url(../image/back1.jpg) 0 top repeat-y; background-size: 100%; text-align: center;  padding: 0; line-height: 2.2rem; font-size: 0.8rem; color: #fff }
+.monitorList .aui-card-list-footer span{ background: #1eb9fa; display: block; width: 100%; }
+/*********************首页*********************/
+.contentOne{ margin-top: 0.5rem; }
+.cardBox{ border-radius: 0.5rem; margin-bottom: 0.8rem; overflow: hidden; box-shadow: 0 0.4rem 0.8rem rgba(175,213,231,0.35); }
+.timeDataList .aui-card-list-header{ line-height: 1rem; border-bottom: 1px solid #eeeeee; }
+.timeDataList .aui-card-list-header h2{ overflow: hidden; font-size: 0.8rem; color: #9b9b9b }
+.timeDataList .aui-card-list-header h2 span{ display: block; float: left; color: #959b99; font-size: 0.7rem; }
+.timeDataList .aui-card-list-header h2 em{ margin-right: 0.5rem; display: block; float: left; }
+.timeDataList .timeDataDiv{ overflow: hidden; padding: 0.75rem 0.7rem; }
+.timeDataList .timeDataDiv .timeDataLeft{ width: 38%; height: auto; float: left; position: relative; }
+.timeDataList .timeDataDiv .timeDataLeft img{ display: block; width: 100%; height: auto; border-radius: 100%; }
+.timeDataList .timeDataDiv .timeDataLeft span{ position: absolute; left: 0; bottom: 1rem; display: block; height: 1.1rem; line-height: 1.1rem; text-align: center; width: 100%; font-size: 0.7rem; color: #ffffff;}
+.timeDataList .timeDataDiv .timeDataRight{float: right; }
+.timeDataList .timeDataDiv .timeDataRight p{ line-height: 1.2rem; color: #9b9b9b; font-size: 0.7rem;  }
+.timeDataList .timeDataDiv .timeDataRight p span{ color: #2e3134; display: inline-block; padding-left: 0.5rem; }
+/*********************菜单*********************/
+.bodyOne{ background: #fff; }
+.menuHeader{ position: fixed; top: 0; left: 0; line-height: initial; padding-bottom: 2.4rem; background: url(../image/back1.jpg) center top no-repeat; background-size: 100% auto;}
+.menuHeader .aui-title{ line-height: 2.25rem; }
+.menuHeader .headerPic{ padding-top: 2.25rem; }
+.menuHeader .headerPic img{ border: 1px solid #fff; display: inline-block; width: 4.05rem; height: 4.05rem; border-radius: 100%; margin: 0 auto 1rem; }
+.menuHeader .headerPic h4{ height: 1.4rem; line-height: 1.4rem; overflow: hidden; font-size: 1.1rem; color: #fff; }
+.menuHeader .headerPic p{height: 1.1rem; line-height: 1.1rem; font-size: 0.7rem; color: rgba(255,255,255,0.86); }
+.menuHeader1{height:9.8rem; padding-bottom:2.4rem;  background: url(../image/back2.jpg) center top no-repeat; background-size: 100% auto;}
+.exitBut{ width: 100%; height: auto; position: fixed; bottom: 0; left: 0; z-index: 100}
+.exitBut span{ display: block; width: 100%; height: 2.5rem; line-height: 2.5rem; font-size: 0.8rem; background:  #f0f0f0; color: #9b9b9b; text-align: center;}
+.menuList.aui-list .aui-list-item{ border-bottom: 1px solid #eee; }
+.menuList.aui-list .aui-list-item-media{ width: 2rem; }
+.menuList.aui-media-list .aui-list-item-inner{ color: #2d3134; }
+/*********************一体机实时参数详情*********************/
+.allInList.aui-list .aui-list-item-title{ color: #2e3134; }
+.allInList.aui-list .aui-list-item-right{ font-size: 0.8rem; color: #2e3134; }
+.allInList.aui-list .aui-list-item-right span{ display: inline-block; padding-left: 1.5rem; height: 1.2rem; line-height: 1.2rem; background: url(../image/ico15.png) 0 center no-repeat; background-size: 1rem auto; }
+.titleOne{ margin-bottom: 0.4rem; border-left: 0.2rem solid #3b8dfe; height: 0.9rem; line-height: 0.95rem; padding-left: 0.6rem; font-size: 0.8rem; color: #2e3134; }
+.allInOne{ padding-top: 0.75rem; padding-bottom: 1rem}
+.allInCard{ padding: 0.5rem 0 0.3rem; }
+.allInCard img{ padding: 1%;width: 5rem; height:5rem ;align:"center"}
+.allInCard .allInCardBox{ padding-left: 2rem; background: #fff; box-shadow: 0 0 0.5rem rgba(166,214,233,0.35); border-radius: 0.2rem; overflow: hidden; }
+.allInCard .allInCardBox img{ display: block; width: 1.2rem; height: 1.35rem; position: absolute; left: 0.7rem; top: 0.775rem; }
+.allInCard .allInCardBox h5{ line-height: 2.9rem; font-size: 0.7rem; color: #9b9b9b }
+.allInCard .allInCardBox h5 span{display: inline-block; padding-right: 0.2rem; color: #2e3134; }
+.allInCard h6{ line-height: 1.75rem; font-size: 0.7rem; color: #9b9b9b; }
+.echartsTab{ padding-top: 0.5rem; width: 100%; height: auto; overflow: hidden; }
+.echartsTab span{ margin-right: 0.5rem; border: 1px solid #cccccc; border-radius: 5px; display: block; float: left; padding: 0 1rem; height: 1.2rem; line-height: 1.2rem; font-size: 0.7rem; color: #9b9b9b}
+.echartsTab span.on{ border: none;  background: #1aa1fc;background: linear-gradient(to right,#1eb9fa,#3b8dfe); color: #fff}
+.echarts_box { position: relative; height: 22.5rem; }
+.echarts_box div{ width: 100%; height: 100%; position: absolute; top: 0; left: 0; z-index: 0; background: #fff; }
+.echarts_box div.cur{ z-index: 15; }
+.echartsBox .echartsMain{ height: 100%; }
+
+
+/*********************逆变器实时参数详情*********************/
+.allInList.aui-list .aui-list-item-right span.ico1{  background: url(../image/ico9.png) 0 center no-repeat; background-size: 1rem auto; }
+/*********************控制实时参数详情*********************/
+
+.allInCard.allInCard1 .allInCardBox h5{ line-height: 1rem; padding: 0.45rem 0; }
+.allInCard.allInCard1 .allInCardBox h5 span{ display: block; }
+.controllerList.aui-list .aui-list-item{min-height: 2.4rem; border-bottom: 1px solid #eee; padding-left: 0 }
+.controllerList.aui-list .aui-list-item:last-child{ border-bottom: none }
+.controllerList.aui-list .aui-list-item-inner{ padding-right: 0 }
+.controllerList.aui-list .aui-list-item-title{ color: #2e3134; }
+.controllerList.aui-list .aui-list-item-right .controText{ height: 2.4rem; text-align: right; color: #9b9b9b; font-size: 0.7rem; }
+.aui-switch{ background: #a6a6a6; border: 1px solid #a6a6a6; }
+.aui-switch.on{ border-color: #03a9f4; background: #1aa1fc;background: linear-gradient(to right,#1eb9fa,#3b8dfe);}
+.aui-switch.on:before{ left: 1.1rem; }
+/*********************一体机设置*********************/
+.setUpItem.aui-list .aui-list-item{ min-height: 2.4rem; border-bottom: 1px solid #eee; padding: 0; }
+.setUpItem.aui-list .aui-list-item:last-child{ border-bottom: none; }
+.setUpItem.aui-list .aui-list-item-inner{ padding-right: 1.2rem; }
+.setUpItem .aui-list-item-arrow:before{ right: 0.1rem; width: 0.5rem; height: 0.5rem; margin-top: -0.25rem; border: 1px solid #9d9d9d;border-top: none; border-right: none; }
+.setUpItem.aui-list .aui-list-item-right span{display: inline-block; line-height: 2.4rem; color: #9b9b9b; font-size: 0.75rem;}
+.setUpItem.aui-list .aui-list-item-right .controText{ padding: 0; margin: 0; border: none; height: 2.4rem; line-height: 2.4rem; text-align: right; color: #9b9b9b; font-size: 0.7rem; }
+/*遮罩*/
+.deskDiv{ display: none; width: 100%; height: 100%; background: rgba(0,0,0,0.15); position: fixed; top: 0; left: 0; z-index: 110; }
+/*弹窗*/
+.layerDiv{ display: none; width: 100%; height: auto; position: fixed; bottom: 0; left: 0; padding: 0 0.7rem 0.75rem; z-index: 120; }
+.layerDiv ul{ width: 100%; height: auto; background: #fff; border-radius: 5px; }
+.layerDiv ul li{ border-bottom: 1px solid #eee; }
+.layerDiv ul li span{ display: block; line-height: 2.2rem; text-align: center; font-size: 0.75rem; color: #666; }
+.layerDiv ul li:last-child{ border-bottom: none;}
+.layerDiv .cancelBtn{ margin-top: 0.5rem; text-align: center; background: #fff; border-radius: 5px; line-height: 2.5rem; font-size: 0.8rem; color: #333; }
+
+.contentTwo{ padding-bottom: 3rem; }
+.footerBtn,.determineDiv{ width: 100%; height: auto; position: fixed; bottom: 0; left: 0; z-index: 80}
+.box1{width:4%;left:23%;position: fixed; bottom:50%; text-align:center;  }
+.boxtext{width:95%;left:3%;position: fixed; bottom:48%; text-align:center;;float:left}
+.box{width:25%;left:40%;position: fixed; bottom:55%; text-align:center}
+.box img {width:80%;text-align:center}
+
+.footerBtn span,.determineDiv span{ display: block; width: 100%; height: 2.5rem; line-height: 2.5rem; font-size: 0.8rem; background:  #3a92fe; color: #fff; text-align: center;}
+.setUpItem.controllerList.aui-list .aui-list-item:last-child .aui-list-item-inner{  padding-right: 0;}
+.titleTwo{ padding: 0 0.7rem 0.5rem; font-size: 0.8rem; color: #9b9b9b; line-height: 1.2rem; }
+/*密码验证*/
+.prompt{ padding: 1.75rem 0.8rem 4.5rem; background: #fff; border-radius: 5px; display: none; width: 75%; height: auto; position: fixed; top: 0; left: 12.5%; z-index: 120; }
+.prompt h2{ margin-bottom: 0.6rem; line-height: 1.3rem; font-size: 0.8rem; color: #050505; }
+.prompt .close{ display: block; width: 1.2rem; height: 1.2rem; position: absolute; top: 0.55rem; right: 0.95rem; background: url(../image/close.png) center center no-repeat; background-size: 100% auto;}
+.prompt input{ width: 100%; height: 2.2rem; line-height: 1.2rem; padding: 0.5rem 0.7rem; background: #fafafa; border: 1px solid #eeeeee; font-size: 0.7rem; color: #9b9b9b; }
+.prompt .btnDiv{ width: 100%; height: auto; overflow: hidden; position: absolute; bottom: 0; left: 0; border-top: 1px solid #eee; }
+.prompt .btnDiv span{float: left; text-align: center; display: block; width: 50%; line-height: 2.2rem; font-size: 0.75rem; color: #9b9b9b}
+.prompt .btnDiv #determineBtn{ color: #0095ff; border-left: 1px solid #eee; }
+.setUpItem.setUpWifi.aui-list .aui-list-item-inner{ padding-right: 0 }
+button.timeBtn{  padding: 0; margin: 0; border: none; height: 2.4rem; line-height: 2.4rem; text-align: right; color: #9b9b9b; font-size: 0.7rem; }
+button.timeBtn1{  padding: 0; margin: 0; border: none; height: 2.4rem; line-height: 2.4rem; text-align: right; color: #9b9b9b; font-size: 0.7rem; }
+.setUpItem.aui-list .aui-list-item-inner1{ padding-right: 0; }

@@ -1,0 +1,71 @@
+
+<!DOCTYPE HTML>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width,initial-scale=1.0"/>
+  <meta name="format-detection" content="telephone=no,email=no,date=no,address=no">
+<title>login</title>
+
+<meta charset="utf-8" />
+ <link rel="stylesheet" type="text/css" href="../css/bootlogin.css"/>
+<script type="text/javascript" src="../script/jquery.min.js"></script>
+<script src="../script/layer/layer.js" type="text/javascript"></script>
+<script src="../script/Login.js" type="text/javascript" ></script>
+<script type="text/javascript" src="../script/index.js"></script>
+<script type="text/javascript" src="../script/mui.min.js"></script>
+<script type="text/javascript" src="../script/api.js"></script>
+
+<script type="text/javascript" src="../script/jquery-1.8.0.min.js"></script>
+	<script type="text/javascript" src="../script/jquery.md5.js"></script>
+<script type="text/javascript" src="../script/jquery.i18n.properties-1.0.9.js"></script>
+
+
+</head>
+
+<body class="page-login-v3 layout-full" >
+	<!--<body class="page-login-v3 layout-full"style="">-->
+<div class="page animsition vertical-align text-center"style="opacity:1;" data-animsition-in="fade-in" data-animsition-out="fade-out">
+    <div class="vertical-align-middle">
+		<div class="panel">
+		<div class="panel-body">
+<div class="brand">
+		<h2 class="brand-text font-size-20 margin-top-20" data-lang="login.login">登录</h2>
+</div>
+			<!--<form method="post" class="met-form-validation" action="">-->
+			<div class="form-group form-material floating">
+			<input type="email" class="form-control font-size-15" id="username"data-fv-notempty="true" data-fv-field="email" data-lang="login.inpuem" data-fv-message="请输入邮箱" />
+			<label class="floating-label font-size-14" data-lang="login.email">邮箱</label>
+			</div>
+					<div class="form-group form-material floating">
+						<input type="password"class="form-control font-size-15"id="password" data-fv-notempty="true" data-lang="login.inputps" data-fv-message="请输入密码" />
+						<label class="floating-label font-size-14" data-lang="login.Password">密码</label>
+					</div>
+				<button class="btn btn-primary btn-block btn-lg margin-top-40" href="javascript:void (0);" onclick="login()" data-lang="login.login">登录</button>
+				<!--</form>-->
+				<ol class="breadcrumb margin-bottom-0 padding-0">
+					<li ><a data-lang="login.No">没有账号? 注册</a> <a onclick="openwindow('home_reg','home_reg.html')" data-lang="login.reg">注册</a></li>
+				<!--	<li><a class="pull-right"href="home_reset.html">忘记密码?</a></li>-->
+
+        <li><a class="pull-right" tapmode onclick="openwindow('home_reset','home_reset.html')" data-lang="login.Forget">忘记密码?</a></li>
+
+				</ol>
+			</div>
+		</div>
+    </div>
+</div>
+</body>
+<script type="text/javascript">
+	apiready = function() {
+		time=window.setInterval(refreshCount,1000);
+		function refreshCount() {
+			cooklogin()
+		}
+//    setTimeout('cooklogin()',500);
+
+	};
+
+</script>
+
+
+</html>

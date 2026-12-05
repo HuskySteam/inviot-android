@@ -1,0 +1,673 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width,initial-scale=1.0"/>
+<meta name="format-detection" content="telephone=no,email=no,date=no,address=no">
+<title>一体机实时参数详情</title>
+<link rel="stylesheet" type="text/css" href="../css/aui.css" />
+<link rel="stylesheet" href="../css/index.css" />
+</head>
+<body>
+<section class="aui-content">
+    <div class="divTwo">
+        <ul class="aui-list aui-list-in allInList">
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner">
+                    <div class="aui-list-item-title" data-lang="allinon.state">运行状态:</div>
+
+                    <div class="aui-list-item-right"><span class="" id="zhuangtai"></span></div>
+
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div class="divThree allInOne">
+        <div class="titleOne" data-lang="allinon.Line">市电</div>
+        <div class="aui-row aui-row-padded allInCard">
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico25.png" />
+                    <h5><span id="shidiandianya">0</span>V</h5>
+                </div>
+                <h6 data-lang="allinon.Volt">电压</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico21.png" />
+                    <h5><span id="shidianpinlv">0</span>Hz</h5>
+                </div>
+                <h6 data-lang="allinon.Freq">频率</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico24.png" />
+                    <h5><span id="chongdiandianliu">--</span>A</h5>
+                </div>
+                <h6 data-lang="allinon.Charging">充电电流</h6>
+            </div>
+        </div>
+    </div>
+    <div class="divThree allInOne">
+        <div class="titleOne" data-lang="allinon.PV">太阳能</div>
+        <div class="aui-row aui-row-padded allInCard">
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico26.png" />
+                    <h5><span id="pvdianya">0</span>V</h5>
+                </div>
+                <h6 data-lang="allinon.Volt">PV电压</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico22.png" />
+                    <h5><span id="pvgonglv">0</span>W</h5>
+                </div>
+                <h6 data-lang="allinon.Power">PV功率</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico24.png" />
+                    <h5><span id="pvchongdiandianliu">--</span>A</h5>
+                </div>
+                <h6 data-lang="allinon.Charg.Curr">充电电流</h6>
+            </div>
+        </div>
+    </div>
+    <div class="divThree allInOne">
+        <div class="titleOne" data-lang="allinon.Battery">电池</div>
+        <div class="aui-row aui-row-padded allInCard">
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico19.png" />
+                    <h5><span id="dianchidianya">0</span>V</h5>
+                </div>
+                <h6 data-lang="allinon.Volt">电压</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico18.png" />
+                    <h5><span id="dianchirongliang">0</span>%</h5>
+                </div>
+                <h6 data-lang="allinon.Capacity">容量</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico23.png" />
+                    <h5><span id="dianchiwendu">--</span>℃</h5>
+                </div>
+                <h6 data-lang="allinon.Temperatu">温度</h6>
+            </div>
+        </div>
+    </div>
+    <div class="divThree allInOne">
+        <div class="titleOne" data-lang="allinon.Output">输出</div>
+        <div class="aui-row aui-row-padded allInCard">
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico17.png" />
+                    <h5><span id="shuchudianya">0</span>V</h5>
+                </div>
+                <h6 data-lang="allinon.Volt">电压</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico21.png" />
+                    <h5><span id="shuchupinlv">0</span>Hz</h5>
+                </div>
+                <h6 data-lang="allinon.Freq">频率</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico20.png" />
+                    <h5><span id="shuchufuzai">0</span>%</h5>
+                </div>
+                <h6 data-lang="allinon.Load">负载</h6>
+            </div>
+        </div>
+    </div>
+    <div class="divThree allInOne">
+        <div class="titleOne" data-lang="allinon.Energy.yields">发电量</div>
+        <div class="echartsBox">
+            <div class="echartsTab">
+                <span class="on" data-lang="allinon.Day">日</span>
+                <span data-lang="allinon.Month">月</span>
+                <span data-lang="allinon.Year">年</span>
+            </div>
+            <div class="echarts_box">
+                <div class="cur">
+                    <div class="echartsMain" id="echartsDate"></div>
+                </div>
+                <div>
+                    <div class="echartsMain" id="echartsMonth"></div>
+                </div>
+                <div>
+                    <div class="echartsMain" id="echartsYear"></div>
+                </div>
+            </div>
+        </div>
+        <div class="aui-row aui-row-padded allInCard allInCard1">
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico13.png" />
+                    <h5><span id="rifadianliang">0</span>KWh</h5>
+                </div>
+                <h6 data-lang="allinon.DayYields">日发电量</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico14.png" />
+                    <h5><span id="zongfadianliang">0</span>KWh</h5>
+                </div>
+                <h6 data-lang="allinon.All.Yields">总发电量</h6>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+<script type="text/javascript" src="../script/jquery-1.8.0.min.js"></script>
+<script type="text/javascript" src="../script/jquery.min.js"></script>
+<script type="text/javascript" src="../script/api.js"></script>
+<script type="text/javascript" src="../script/echarts.min.js"></script>
+<script type="text/javascript" src="../script/index.js"></script>
+<script type="text/javascript" src="../script/layer/layer.js"></script>
+<script type="text/javascript" src="../script/jquery.i18n.properties-1.0.9.js"></script>
+<script type="text/javascript">
+    var dataX
+    var dataY
+    apiready = function() {
+        var dowmzh='下拉更新...'
+        var texupzh='松开更新...'
+        var dowmen='pull-to-refresh...'
+        var texupen='Release the update...'
+        var  extDown
+        var  textUp
+        if(lang==0){
+            extDown=dowmzh;
+            textUp=texupzh
+        }else {
+            extDown=dowmen;
+            textUp=texupen
+        }
+        a_dat('day');
+            var user= $api.getStorage(key);
+            var a=user.id;
+            machtime(a);
+            api.setRefreshHeaderInfo({
+                visible: true,
+                bgColor: '#ccc',
+                textColor: '#fff',
+                textDown: extDown,
+                textUp: textUp,
+                showTime: true
+            }, function(ret, err){
+                setTimeout(function () {
+                    clearInterval(time);
+                    var user= $api.getStorage(key);
+                    var a=user.id;
+                    machtime(a);
+                    api.refreshHeaderLoadDone();
+                },1000)
+
+            });
+
+    }
+
+    function a_dat(type) {
+
+        var user= $api.getStorage(key);
+        var id=user.id;
+        var obj = $api.getStorage('cook');
+        var user = obj.email;
+        var userid = obj.id;
+        var P = obj.p;
+        var L = obj.L;
+        var t1 = id.substring(2, 13);
+        var p2 = P.substring(2, 24);
+        var p4 = $.md5(user + userid);
+        var pl = L.substring(2, 24);
+        var K = $.md5(user + userid + id + P + p2 + t1 + p4 + pl + L);
+        var date = new Date();
+        var dattiem=( dateFormat("YYYY-mm-dd HH:MM",date));
+        $.ajax({
+            type: "post",//方法类型
+            url: Host + '/Apiday.php',
+            async: true,
+            data: {
+                "cid": id,
+                "id": userid,
+                "user": user,
+                "type":type,
+                "date":dattiem,
+                "p": P,
+                "K": K
+            },
+            dataType: "json",
+            success: function (result) {
+                if (result.sucessen == 'sucessen') {
+                    if(type=='day') {
+
+                        var  date=result.data;
+                        dataX = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24'];
+                        dataY = date.split(",");//
+                        myChart.setOption({
+                            xAxis: {
+                                data: dataX
+                            },
+                            series: [{
+                                data:dataY
+                            }]
+                        });
+
+
+                    }
+                    if(type=='month'){
+                        var  date=result.data;
+                        dataX = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30'];
+                        dataY = date.split(",");//
+                        myChart2.setOption({
+                            xAxis: {
+                                data: dataX
+                            },
+                            series: [{
+                                data:dataY
+                            }]
+                        });
+
+                    }
+
+
+                    if(type=='year'){
+                        var  date=result.data;
+                        dataX =['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
+                        dataY = date.split(",");//
+                        myChart1.setOption({
+                            xAxis: {
+                                data: dataX
+                            },
+                            series: [{
+                                data:dataY
+                            }]
+                        });
+
+                    }
+
+
+
+                }
+                else {
+
+                }
+            },
+            error: function (result) {
+
+            },
+
+
+
+        })
+
+    }
+    // 发电量  日
+    var myChart = echarts.init(document.getElementById('echartsDate'));
+    option = {
+        grid: {
+            left:0,
+            right: 10,
+            top:15,
+            bottom: 15,
+            containLabel: true,
+        },
+        xAxis: {
+            type: 'category',
+            data: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24'],
+            boundaryGap: true,
+            axisTick: {
+                show: false
+            },
+            axisLine: {
+                lineStyle: {
+                    color: '#d4d4d4'
+                },
+                onZero: true
+            },
+            axisLabel: {
+                fontSize: 12,
+                color: '#a2a2a2'
+            },
+            splitLine: {
+                show: true,
+                lineStyle: {
+                    type: 'dotted',
+                    color: '#d4d4d4'
+                }
+            }
+        },
+        yAxis: {
+            type: 'value',
+            min: 0,
+            splitNumber: 12,
+            axisLine: {
+                lineStyle: {
+                    color: '#d4d4d4'
+                },
+                onZero: false
+            },
+            axisLabel: {
+                fontSize:12,
+                color: '#a2a2a2'
+            },
+            splitLine: {
+                lineStyle: {
+                    type: 'dotted',
+                    color: '#d4d4d4'
+                }
+            },
+            scale: true
+        },
+        series: [{
+
+            data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+            type: 'line',
+            lineStyle: {
+                color: {
+                    type: 'linear',
+                    x: 0,
+                    y: 0,
+                    x2: 0,
+                    y2: 1,
+                    colorStops: [{
+                        offset: 0, color: '#3e8cfe' // 0% 处的颜色
+                    }, {
+                        offset: 1, color: '#00b1fb' // 100% 处的颜色
+                    }],
+                    globalCoord: false // 缺省为 false
+                },
+                width:1.8
+            },
+            itemStyle: {
+                opacity:0
+            },
+
+        }]
+    };
+    myChart.setOption(option, true);
+    //发电量月
+    var myChart2 = echarts.init(document.getElementById('echartsMonth'));
+    option = {
+        grid: {
+            left:0,
+            right: 10,
+            top:15,
+            bottom: 15,
+            containLabel: true,
+        },
+        xAxis: {
+            type: 'category',
+            data: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30'],
+            boundaryGap: true,
+            axisTick: {
+                show: false
+            },
+            axisLine: {
+                lineStyle: {
+                    color: '#d4d4d4'
+                },
+                onZero: true
+            },
+            axisLabel: {
+                fontSize: 12,
+                color: '#a2a2a2'
+            },
+            splitLine: {
+                show: true,
+                lineStyle: {
+                    type: 'dotted',
+                    color: '#d4d4d4'
+                }
+            }
+        },
+        yAxis: {
+            type: 'value',
+            min: 0,
+            splitNumber: 12,
+            axisLine: {
+                lineStyle: {
+                    color: '#d4d4d4'
+                },
+                onZero: false
+            },
+            axisLabel: {
+                fontSize:12,
+                color: '#a2a2a2'
+            },
+            splitLine: {
+                lineStyle: {
+                    type: 'dotted',
+                    color: '#d4d4d4'
+                }
+            },
+            scale: true
+        },
+        series: [{
+
+            data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+            type: 'line',
+            lineStyle: {
+                color: {
+                    type: 'linear',
+                    x: 0,
+                    y: 0,
+                    x2: 0,
+                    y2: 1,
+                    colorStops: [{
+                        offset: 0, color: '#3e8cfe' // 0% 处的颜色
+                    }, {
+                        offset: 1, color: '#00b1fb' // 100% 处的颜色
+                    }],
+                    globalCoord: false // 缺省为 false
+                },
+                width:1.8
+            },
+            itemStyle: {
+                opacity:0
+            },
+
+        }]
+    };
+    myChart2.setOption(option, true);
+
+    //发电量  年
+    var myChart1 = echarts.init(document.getElementById('echartsYear'));
+    option1 = {
+        grid: {
+            left: 0,
+            right: 10,
+            top: 25,
+            bottom: 15,
+            containLabel: true
+        },
+        xAxis: {
+            type: 'category',
+            data: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
+            boundaryGap: true,
+            axisTick: {
+                show: false
+            },
+            axisLine: {
+                lineStyle: {
+                    color: '#d4d4d4'
+                },
+                onZero: true
+            },
+            axisLabel: {
+                fontSize:10,
+                color: '#a2a2a2'
+            },
+            splitLine: {
+                show: true,
+                lineStyle: {
+                    type: 'dotted',
+                    color: '#d4d4d4'
+                }
+            }
+        },
+        yAxis: {
+            type: 'value',
+            min: 0,
+            splitNumber: 10,
+            axisLine: {
+                lineStyle: {
+                    color: '#d4d4d4'
+                },
+                onZero: false
+            },
+            axisLabel: {
+                fontSize: 12,
+                color: '#a2a2a2'
+            },
+            splitLine: {
+                lineStyle: {
+                    type: 'dotted',
+                    color: '#d4d4d4'
+                }
+            },
+            scale: true
+        },
+        series: [{
+            data: [0,0,0,0,0,0,0,0,0,0,0,0],
+            type: 'line',
+            lineStyle: {
+                color: {
+                    type: 'linear',
+                    x: 0,
+                    y: 0,
+                    x2: 0,
+                    y2: 1,
+                    colorStops: [{
+                        offset: 0, color: '#3e8cfe' // 0% 处的颜色
+                    }, {
+                        offset: 1, color: '#00b1fb' // 100% 处的颜色
+                    }],
+                    globalCoord: false // 缺省为 false
+                },
+                width:1.8
+            },
+            itemStyle: {
+                opacity: 0
+            }
+        }]
+    };
+
+    myChart1.setOption(option1, true);
+    // 年月日数据切换
+    var $tab_li = $('.echartsTab span');
+    $tab_li.hover(function(){
+        $(this).addClass('on').siblings().removeClass('on');
+        var index = $tab_li.index(this);
+        $('div.echarts_box > div').eq(index).addClass('cur').siblings().removeClass('cur');
+        if(index==0){
+
+            a_dat('day');
+        }
+        if(index==1){
+
+            a_dat('month');
+        }
+        if (index==2){
+
+            a_dat('year');
+        }
+    });
+
+
+    function machtime(id) {
+        var lei = id.substring(0, 2);
+        var obj = $api.getStorage('cook');
+        var user = obj.email;
+        var userid = obj.id;
+        var P = obj.p;
+        var L = obj.L;
+        var t1 = id.substring(2, 13);
+        var p2 = P.substring(2, 24);
+        var p4 = $.md5(user + userid);
+        var pl = L.substring(2, 24);
+        var K = $.md5(user + userid + id + P + p2 + t1 + p4 + pl + L);
+        $.ajax({
+            type: "post",//方法类型
+            url: Host + '/Arealtime.php',
+            data: {
+                "cid": id,
+                "id": userid,
+                "user": user,
+                "p": P,
+                "K": K
+            },
+            dataType: "json",
+            success: function (result) {
+                if (result.sucessen == 'sucessen') {
+                   IntegratedMachine(result.date);
+
+                }
+                else {
+                    if(result.sucessen=='Validation_error'){
+                        clearInterval(time);
+                        var logintistmp;
+                        if(lang==0){
+                            logintistmp=logintiszh;
+                        }else {
+                            logintistmp=logintisen;
+                        }
+                        layer.msg(logintistmp, {
+                            icon:5,
+                            time: 0 //不自动关闭
+                            ,btn: ['OK']
+                            ,yes: function(index){
+                                exit();//退出
+                            }
+                        });
+                    }
+                }
+            },
+            error: function (result) {
+                var tmpzh='设备离线'
+                var tmpen='Equipment offline';
+                var tmp
+                if(lang==0){
+                    tmp=tmpzh;
+                }else {
+                    tmp=tmpen;
+                }
+                document.getElementById("zhuangtai").setAttribute("class","ico0");
+                document.getElementById('zhuangtai').innerText =tmp;
+                $("#shidiandianya").text(0);
+                $("#shidianpinlv").text(0);
+                $("#chongdiandianliu").text('--');
+                $("#pvdianya").text(0);
+                $("#pvgonglv").text(0);
+                $("#pvchongdiandianliu").text(0);
+                $("#dianchidianya").text(0);
+                $("#dianchirongliang").text(0);
+                $("#dianchiwendu").text(0);
+                $("#shuchudianya").text(0);
+                $("#shuchupinlv").text(0);
+                $("#shuchufuzai").text(0);
+                $("#rifadianliang").text(0);
+                $("#zongfadianliang").text(0);
+
+            }
+
+        })
+        clearInterval(time);
+        time=window.setInterval(refreshCount,5000);
+        function refreshCount() {
+            var user= $api.getStorage(key);
+            var a=user.id;
+            machtime(a);
+        }
+
+    }
+
+</script>
+
+</html>

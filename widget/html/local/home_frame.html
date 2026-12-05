@@ -1,0 +1,391 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width,initial-scale=1.0"/>
+    <meta name="format-detection" content="telephone=no,email=no,date=no,address=no">
+    <title><title>首页</title></title>
+    <link rel="stylesheet" href="../../css/mui.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/aui.css" />
+    <link rel="stylesheet" href="../../css/index.css" />
+</head>
+<body>
+<section class="aui-content-padded contentOne"id="mach">
+
+
+</section>
+</body>
+<script type="text/javascript" src="../../script/onTouc.js"></script>
+<script type="text/javascript" src="../../script/jquery-1.8.0.min.js"></script>
+<script type="text/javascript" src="../../script/jquery.min.js"></script>
+<script type="text/javascript" src="../../script/api.js"></script>
+<script type="text/javascript" src="./index.js"></script>
+<script type="text/javascript" src="../../script/layer/layer.js"></script>
+<script type="text/javascript" src="../../script/mui.min.js"></script>
+<script type="text/javascript" src="../../script/jquery.i18n.properties-1.0.9.js"></script>
+<script type="text/javascript">
+	//$(function() {  });
+	apiready = function(){
+
+		machlinst();
+		api.setRefreshHeaderInfo({
+			visible: true,
+			bgColor: '#ccc',
+			textColor: '#fff',
+			textDown: '下拉更新...',
+			textUp: '松开更新...',
+			showTime: true
+		}, function(ret, err){
+
+			setTimeout(function () {
+
+				machlinst();
+				api.refreshHeaderLoadDone();
+			},100)
+
+		});
+
+
+ }
+    function yitiji(cpuid) {
+        if(lang==0){
+            $("<div class='aui-card-list cardBox timeDataList' ontouchstart=\"gtouchstart(this)\" \n" +
+                "ontouchmove=\"gtouchmove()\" \n" +
+                "ontouchend=\"gtouchend()\" tapmode id=id onclick=openwindow('allInOne_win','allInOne_win.html',xxxid(this))>" +
+                "<div class='aui-card-list-header'>" +
+                "<h2 data-lang='home.frame.h'><em>机器型号</em><span id='xxxx'></span></h2></div>" +
+                "<div class='aui-card-list-content'><div class='timeDataDiv'><div class='timeDataLeft'>" +
+                "<img src='../../image/ico3.png' /><span id='zt'>连接正常</span></div><div class='timeDataRight'>" +
+                "<p >市电电压：<span id='shidiandianya'></span></p>" +
+                "<p>电池电压：<span id='dianchidianya'></span></p>" +
+                "<p>输出电压：<span id='shuchudianya'></span></p>"+
+                "<p>P V 电压：<span id='pvdianya'></span></p>"+
+                "<p>负载容量：<span id='fuzairongliang'></span></p>"+"</div></div></div>"+
+                "</div>").appendTo("#mach");
+            document.getElementById("id").id =cpuid;
+            document.getElementById("xxxx").id =cpuid+'xx';
+            document.getElementById("zt").id =cpuid+'zt';
+            document.getElementById("shidiandianya").id =cpuid+'shidiandianya';
+            document.getElementById("dianchidianya").id =cpuid+'dianchidianya';
+            document.getElementById("shuchudianya").id =cpuid+'shuchudianya';
+            document.getElementById("pvdianya").id =cpuid+'pvdianya';
+            document.getElementById("fuzairongliang").id =cpuid+'fuzairongliang';
+            document.getElementById(cpuid+'xx').innerHTML=cpuid;
+        }else
+        {
+            $("<div class='aui-card-list cardBox timeDataList' ontouchstart=\"gtouchstart(this)\" \n" +
+                "ontouchmove=\"gtouchmove()\" \n" +
+                "ontouchend=\"gtouchend()\" tapmode id=id onclick=openwindow('allInOne_win','allInOne_win.html',xxxid(this))>" +
+                "<div class='aui-card-list-header'>" +
+                "<h2><em>MODEL</em><span id='xxxx'></span></h2></div>" +
+                "<div class='aui-card-list-content'><div class='timeDataDiv'><div class='timeDataLeft'>" +
+                "<img src='../../image/ico3.png' /><span id='zt'>OnLine</span></div><div class='timeDataRight'>" +
+                "<p>LineVolt：<span id='shidiandianya'></span></p>" +
+                "<p>Bat Volt：<span id='dianchidianya'></span></p>" +
+                "<p>Out Volt：<span id='shuchudianya'></span></p>"+
+                "<p>P V Volt：<span id='pvdianya'></span></p>"+
+                "<p>Load: <span id='fuzairongliang'></span></p>"+"</div></div></div>"+
+                "</div>").appendTo("#mach");
+
+            document.getElementById("id").id =cpuid;
+            document.getElementById("xxxx").id =cpuid+'xx';
+            document.getElementById("zt").id =cpuid+'zt';
+            document.getElementById("shidiandianya").id =cpuid+'shidiandianya';
+            document.getElementById("dianchidianya").id =cpuid+'dianchidianya';
+            document.getElementById("shuchudianya").id =cpuid+'shuchudianya';
+            document.getElementById("pvdianya").id =cpuid+'pvdianya';
+            document.getElementById("fuzairongliang").id =cpuid+'fuzairongliang';
+            document.getElementById(cpuid+'xx').innerHTML=cpuid;
+        }
+    }
+    function inverter(cpuid) {
+        if(lang==0) {
+            $("<div class='aui-card-list cardBox timeDataList' ontouchstart=\"gtouchstart(this)\" \n" +
+                "ontouchmove=\"gtouchmove()\" \n" +
+                "ontouchend=\"gtouchend()\" tapmode id='idx'onclick=openwindow('inverter_win','inverter_win.html',xxxid(this))>" +
+                "<div class='aui-card-list-header'>" +
+                "<h2><em>机器型号</em><span id='xxxx'></span></h2></div>" +
+                "<div class='aui-card-list-content'><div class='timeDataDiv'><div class='timeDataLeft'>" +
+                "<img src='../../image/ico5.png' /><span id='zt'>连接正常</span></div><div class='timeDataRight'>" +
+                "<p>市电电压：  <span id='shidiandianya'></span></p>" +
+                "<p>电池电压：<span id='dianchidianya'></span></p>" +
+                "<p>电池容量：<span id='dianchirongliang'></span></p>" +
+                "<p>输出电压：<span id='shuchudianya'></span></p>" +
+                "<p>负载容量：<span id='fuzairongliang'></span></p>" + "</div></div></div>" +
+                "</div>").appendTo("#mach");
+            document.getElementById("idx").id = cpuid;
+            document.getElementById("xxxx").id = cpuid + 'xx';
+            document.getElementById("zt").id = cpuid + 'zt';
+            document.getElementById("shidiandianya").id = cpuid + 'shidiandianya';
+            document.getElementById("dianchidianya").id = cpuid + 'dianchidianya';
+            document.getElementById("dianchirongliang").id = cpuid + 'dianchirongliang';
+            document.getElementById("shuchudianya").id = cpuid + 'shuchudianya';
+            document.getElementById("fuzairongliang").id = cpuid + 'fuzairongliang';
+            document.getElementById(cpuid + 'xx').innerHTML = cpuid;
+        }else {
+            $("<div class='aui-card-list cardBox timeDataList' ontouchstart=\"gtouchstart(this)\" \n" +
+                "ontouchmove=\"gtouchmove()\" \n" +
+                "ontouchend=\"gtouchend()\" tapmode id='idx'onclick=openwindow('inverter_win','inverter_win.html',xxxid(this))>" +
+                "<div class='aui-card-list-header'>" +
+                "<h2><em>MODEL</em><span id='xxxx'></span></h2></div>" +
+                "<div class='aui-card-list-content'><div class='timeDataDiv'><div class='timeDataLeft'>" +
+                "<img src='../../image/ico5.png' /><span id='zt'>OnLine</span></div><div class='timeDataRight'>" +
+                "<p>LineVolt：  <span id='shidiandianya'></span></p>" +
+                "<p>Bat Volt：<span id='dianchidianya'></span></p>" +
+                "<p>BatCapacity：<span id='dianchirongliang'></span></p>"+
+                "<p>Out Volt：<span id='shuchudianya'></span></p>"+
+                "<p>Load：<span id='fuzairongliang'></span></p>"+"</div></div></div>"+
+                "</div>").appendTo("#mach");
+            document.getElementById("idx").id=cpuid;
+            document.getElementById("xxxx").id=cpuid+'xx';
+            document.getElementById("zt").id =cpuid+'zt';
+            document.getElementById("shidiandianya").id=cpuid+'shidiandianya';
+            document.getElementById("dianchidianya").id=cpuid+'dianchidianya';
+            document.getElementById("dianchirongliang").id=cpuid+'dianchirongliang';
+            document.getElementById("shuchudianya").id=cpuid+'shuchudianya';
+            document.getElementById("fuzairongliang").id=cpuid+'fuzairongliang';
+            document.getElementById(cpuid+'xx').innerHTML=cpuid;
+        }
+
+    }//添加逆变器
+    function mppt(cpuid) {
+        if(lang==0){
+            $("<div class='aui-card-list cardBox timeDataList' ontouchstart=\"gtouchstart(this)\" \n" +
+                "ontouchmove=\"gtouchmove()\" \n" +
+                "ontouchend=\"gtouchend()\" tapmode id='id'onclick=openwindow('controller_win','controller_win.html',xxxid(this))>" +
+                "<div class='aui-card-list-header'>" +
+                "<h2><em>机器型号</em><span id='xxxx'></span></h2></div>" +
+                "<div class='aui-card-list-content'><div class='timeDataDiv'><div class='timeDataLeft'>" +
+                "<img src='../../image/ico4.png' /><span id='zt'>连接正常</span></div><div class='timeDataRight'>" +
+                "<p>P V电压：  <span id='pvdianya'></span></p>" +
+                "<p>电池电压：<span id='dianchidianya'></span></p>" +
+                "<p>充电功率：<span id='chongdiangonglv'></span></p>"+
+                "<p>充电电流：<span id='chongdiandianliu'></span></p>"+
+                "<p>电池温度：<span id='dianchiwendu'></span></p>"+"</div></div></div>"+
+                "</div>").appendTo("#mach");
+            document.getElementById("id").id =cpuid;
+            document.getElementById("xxxx").id =cpuid+'xx';
+            document.getElementById("zt").id =cpuid+'zt';
+            document.getElementById("pvdianya").id =cpuid+'pvdianya';
+            document.getElementById("dianchidianya").id =cpuid+'dianchidianya';
+            document.getElementById("chongdiangonglv").id =cpuid+'chongdiangonglv';
+            document.getElementById("chongdiandianliu").id =cpuid+'chongdiandianliu';
+            document.getElementById("dianchiwendu").id =cpuid+'dianchiwendu';
+            document.getElementById(cpuid+'xx').innerHTML=cpuid;
+        }else {
+            $("<div class='aui-card-list cardBox timeDataList' ontouchstart=\"gtouchstart(this)\" \n" +
+                "ontouchmove=\"gtouchmove()\" \n" +
+                "ontouchend=\"gtouchend()\" tapmode id='id'  onclick=openwindow('controller_win','controller_win.html',xxxid(this))>" +
+                "<div class='aui-card-list-header'>" +
+                "<h2><em>MODEL</em><span id='xxxx'></span></h2></div>" +
+                "<div class='aui-card-list-content'><div class='timeDataDiv'><div class='timeDataLeft'>" +
+                "<img src='../../image/ico4.png' /><span id='zt'>OnLine</span></div><div class='timeDataRight'>" +
+                "<p>P V Volt：  <span id='pvdianya'></span></p>" +
+                "<p>Bat Volt：<span id='dianchidianya'></span></p>" +
+                "<p>Power：<span id='chongdiangonglv'></span></p>"+
+                "<p>Charg Curr：<span id='chongdiandianliu'></span></p>"+
+                "<p>Temperatu：<span id='dianchiwendu'></span></p>"+"</div></div></div>"+
+                "</div>").appendTo("#mach");
+            document.getElementById("id").id =cpuid;
+            document.getElementById("zt").id =cpuid+'zt';
+            document.getElementById("xxxx").id =cpuid+'xx';
+            document.getElementById("pvdianya").id =cpuid+'pvdianya';
+            document.getElementById("dianchidianya").id =cpuid+'dianchidianya';
+            document.getElementById("chongdiangonglv").id =cpuid+'chongdiangonglv';
+            document.getElementById("chongdiandianliu").id =cpuid+'chongdiandianliu';
+            document.getElementById("dianchiwendu").id =cpuid+'dianchiwendu';
+            document.getElementById(cpuid+'xx').innerHTML=cpuid;
+        }
+
+    }
+
+	function machlinst() {
+
+		 $.ajax({
+			 type: "get",//方法类型
+			 url:locHOst+'/readdata',
+             data: {
+             },
+			 dataType:"json",
+			 success:function(result) {
+               if(result.id.length>10){
+                   if (result.data.length>10){
+                       var cpuid=result.id;
+                       //var data=result.data;
+                       var lei=cpuid.substring(0,2);
+                       if(lei=='01'){
+                        if(ifadd(cpuid)==true){
+                            inverter(cpuid);
+                        }
+                       }
+                       if(lei=='02'){
+                           if(ifadd(cpuid)==true){
+                               yitiji(cpuid);
+                           }
+                       }
+                       if(lei=='03'||lei=='04'){
+                           if(ifadd(cpuid)==true){
+                               mppt(cpuid);
+                           }
+                       }
+                  }
+                 }
+                 time=window.setInterval(refreshCount,3000);
+                 function refreshCount() {
+                     raddate();
+                 }
+			 },
+             error:function (result) {
+				 //msg('error'+result.sucessen);
+			 }
+		 });
+
+  }//机器列表请求函数
+  function ifadd(cpuid) {
+			var cs = document.getElementById("mach").getElementsByTagName("div");
+			for (var i = 0; i < cs.length; i++) {
+			var	id=(cs[i].id);
+				 if(id.length>15){
+					 if (cpuid==id){
+						return false;
+					}
+
+				}
+
+			}
+
+	  return true;
+	}//刷新列表去重复
+  function raddate() {
+      clearInterval(time);
+		var cs = document.getElementById("mach").getElementsByTagName("div");
+		for (var i = 0; i < cs.length; i++) {
+			var	id=(cs[i].id);
+			if(id.length>15){
+				machtime(id);
+			}}
+	}//读取数据；
+    function yitijidate(str,id) {
+        if(str==''){return}else {
+            var dianya=str.substring(6,10); //市电电压
+            dianya=parseInt(dianya,16)/10;
+            var dianchidianya=str.substring(34,38); //电池电压
+            dianchidianya=parseInt(dianchidianya,16)/10;
+            var shuchudianya=str.substring(14,18);//输出电压
+            shuchudianya=parseInt(shuchudianya,16)/10;
+            var pvdinya=str.substring(66,70);//pv电压
+            pvdinya=parseInt(pvdinya,16)/10;
+            var shuchufuzai=str.substring(30,34);//输出负载
+            shuchufuzai=parseInt(shuchufuzai,16);
+            document.getElementById(id+'shidiandianya').innerText =toDecimal(dianya)+' V';
+            document.getElementById(id+'dianchidianya').innerText =toDecimal(dianchidianya)+' V';
+            document.getElementById(id+'shuchudianya').innerText =toDecimal(shuchudianya)+' V';
+            document.getElementById(id+'pvdianya').innerText =toDecimal(pvdinya)+' V';
+            document.getElementById(id+'fuzairongliang').innerText =toDecimal(shuchufuzai)+' %';
+
+
+        }
+    }
+    function mpptdate(str,id) {
+        if(str==''){return}else {
+            var pvVoltage = str.substring(12, 16); //pv电压
+            pvVoltage = parseInt(pvVoltage, 16) / 10;
+            var dianchidianya = str.substring(16, 20);//电池电压
+            dianchidianya = parseInt(dianchidianya, 16) / 100;
+            var chongdiandianliu = str.substring(20, 24);// 充电电流
+            chongdiandianliu = parseInt(chongdiandianliu, 16) / 100;
+            var chongdiangonglv = dianchidianya * chongdiandianliu;//充电功率
+            var dianchiwendu = str.substring(32, 36); //电池温度
+            dianchiwendu = parseInt(dianchiwendu, 16) * 0.1;
+            document.getElementById(id+'pvdianya').innerText = toDecimal(pvVoltage) + ' V';
+            document.getElementById(id+'dianchidianya').innerText =toDecimal(dianchidianya) + ' V';
+            document.getElementById(id+'chongdiangonglv').innerText =toDecimal(chongdiangonglv)  + ' W';
+            document.getElementById(id+'chongdiandianliu').innerText =toDecimal(chongdiandianliu)  + ' A';
+            if(dianchiwendu>99){dianchiwendu='--'}
+            else {dianchiwendu=toDecimal(dianchiwendu)}
+            document.getElementById(id+'dianchiwendu').innerText = dianchiwendu + ' ℃';
+        }
+    }//mppt实时数据解码赋值
+    function inverterdate(str,id) {
+        if(str==''){return}else {
+            var dianya=str.substring(6,10); //市电电压
+            dianya=parseInt(dianya,16)/10;
+            var dianchidianya=str.substring(34,38); //电池电压
+            dianchidianya=parseInt(dianchidianya,16)/10;
+            var shuchudianya=str.substring(14,18);//输出电压
+            shuchudianya=parseInt(shuchudianya,16)/10;
+            var shuchufuzai=str.substring(30,34);//输出负载
+            shuchufuzai=parseInt(shuchufuzai,16);
+            var dianchirongliang=str.substring(42,46);//电池容量
+            dianchirongliang=parseInt(dianchirongliang,16);
+            document.getElementById(id+'shidiandianya').innerText=toDecimal(dianya)+' V';
+            document.getElementById(id+'dianchidianya').innerText =toDecimal(dianchidianya)+' V';
+            document.getElementById(id+'dianchirongliang').innerText =toDecimal(dianchirongliang)+' %';
+            document.getElementById(id+'shuchudianya').innerText =toDecimal(shuchudianya)+' V';
+            document.getElementById(id+'fuzairongliang').innerText =toDecimal(shuchufuzai)+' %';
+
+        }
+
+    }//逆变器是实时数据赋值；
+  function machtime(id) {
+		var lei = id.substring(0, 2);
+		   $.ajax({
+			type: "get",//方法类型
+			url: locHOst +'/readdata',
+			data: {
+			},
+			dataType: "json",
+			success: function (result) {
+                if(result.id.length>10){
+					if (lei == '01') {
+						inverterdate(result.data, id);
+
+					}
+					if (lei == '02') {
+						yitijidate(result.data, id);
+
+					}
+					if (lei == '03' || lei == '04') {
+						mpptdate(result.data, id);
+
+					}
+				}
+				else {
+					//msg(result.sucessen);
+				}
+			},
+			error: function (result) {
+                document.getElementById(id+'zt').innerText ="设备离线";
+                var leizt= id.substring(0, 2);
+
+                if (leizt == '01') {
+                    document.getElementById(id+'shidiandianya').innerText='';
+                    document.getElementById(id+'dianchidianya').innerText ='';
+                    document.getElementById(id+'dianchirongliang').innerText ='';
+                    document.getElementById(id+'shuchudianya').innerText ='';
+                    document.getElementById(id+'fuzairongliang').innerText ='';
+
+                }
+                if (lei == '02') {
+                    document.getElementById(id+'shidiandianya').innerText ='';
+                    document.getElementById(id+'dianchidianya').innerText ='';
+                    document.getElementById(id+'shuchudianya').innerText ='';
+                    document.getElementById(id+'pvdianya').innerText ='';
+                    document.getElementById(id+'fuzairongliang').innerText ='';
+
+                }
+                if (lei == '03' || lei == '04') {
+                    document.getElementById(id+'pvdianya').innerText = '';
+                    document.getElementById(id+'dianchidianya').innerText ='';
+                    document.getElementById(id+'chongdiangonglv').innerText ='';
+                    document.getElementById(id+'chongdiandianliu').innerText = '';
+                    document.getElementById(id+'dianchiwendu').innerText ='';
+
+                }
+			}
+
+		})
+
+	}
+</script>
+</html>

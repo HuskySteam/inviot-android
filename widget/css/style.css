@@ -1,0 +1,253 @@
+
+.mui-input-group {
+	background: none;
+}
+
+.mui-container {
+	width: 75%;
+	margin: 25% auto;
+}
+
+.mui-radius {
+	border-radius: 30px;
+}
+
+.mui-btn-white {
+	background: #e8f3fe;
+	color: #0193e6;
+}
+
+.logo {
+	text-align: center;
+	padding: 10% 0;
+}
+
+.mui-btn-white:active {
+	background: #FFFFFF !important;
+	color: #0193e6 !important;
+}
+
+.back {
+	background: #18a3f1;
+}
+
+.back-back {
+	color: #FFFFFF;
+}
+
+.back-back span {
+	font-size: 16px;
+	line-height: 24px;
+}
+
+.back-title {
+	color: #FFFFFF;
+	font-size: 18px;
+	line-height: 46px;
+}
+
+.mui-input-group .mui-input-row:after,
+.mui-input-group:before,
+.mui-input-group:after {
+	background-color: rgba(200, 199, 204, 0);
+}
+
+.mui-btn-block {
+	padding: 12px 0;
+}
+
+.mui-btn-blue {
+	border: 1px solid #0099f0;
+}
+.mui-center{
+	text-align: center;
+}
+.mui-right{
+	text-align: right;
+}
+.cf:before,
+.cf:after {
+	content: "";
+	display: block;
+	clear: both;
+}
+
+
+/*     注册修改        */
+
+.transformhide {
+	animation: hidedeg 0.5s;
+	-webkit-animation: hidedeg 0.5s
+}
+
+.transformshow {
+	animation: showdeg 0.5s;
+	-webkit-animation: showdeg 0.5s
+}
+
+@keyframes hidedeg {
+	0% {
+		transform: rotateY(0deg);
+		-ms-transform: rotateY(0deg);
+		-webkit-transform: rotateY(0deg);
+		opacity: 0.75;
+		width: 100%;
+		margin: 0 auto;
+	}
+	100% {
+		transform: rotateY(180deg);
+		-ms-transform: rotateY(180deg);
+		-webkit-transform: rotateY(180deg);
+		opacity: 0;
+		width: 0;
+		margin: 0 auto;
+	}
+}
+
+@-webkit-keyframes hidedeg {
+	0% {
+		transform: rotateY(0deg);
+		-ms-transform: rotateY(0deg);
+		-webkit-transform: rotateY(0deg);
+		opacity: 1;
+		width: 100%;
+		margin: 0 auto;
+	}
+	100% {
+		transform: rotateY(180deg);
+		-ms-transform: rotateY(180deg);
+		-webkit-transform: rotateY(180deg);
+		opacity: 0;
+		width: 0;
+		margin: 0 auto;
+	}
+}
+
+@keyframes showdeg {
+	0% {
+		transform: rotateY(360deg);
+		-ms-transform: rotateY(360deg);
+		-webkit-transform: rotateY(360deg);
+		opacity: 0;
+		width: 0;
+		margin: 0 auto;
+	}
+	100% {
+		transform: rotate(0deg);
+		-ms-transform: rotate(0deg);
+		-webkit-transform: rotate(0deg);
+		opacity: 1;
+		width: 100%;
+		margin: 0 auto;
+	}
+}
+
+@-webkit-keyframes showdeg {
+	0% {
+		transform: rotateY(360deg);
+		-ms-transform: rotateY(360deg);
+		-webkit-transform: rotateY(360deg);
+		opacity: 0;
+		width: 0;
+		margin: 0 auto;
+	}
+	100% {
+		transform: rotateY(0deg);
+		-ms-transform: rotateY(0deg);
+		-webkit-transform: rotateY(0deg);
+		opacity: 1;
+		width: 100%;
+		margin: 0 auto;
+	}
+}
+
+.confirmpassword,
+.nickname,
+.phone,
+.password,
+.codeimg,
+.codephone,
+.super,
+.confirmsuper {
+	position: absolute;
+	top: 35px;
+	left: 15px;
+	width: 18px;
+	height: 22px;
+	background: url(../image/LockOpen.png) no-repeat;
+	background-size: 100% 100%
+}
+
+.confirmsuper,
+.super {
+	background: url(../image/Key.png) no-repeat;
+	background-size: 100% 100%
+}
+
+.nickname {
+	background: url(../image/MaleUser.png) no-repeat;
+	background-size: cover;
+	width: 20px;
+	height: 20px;
+}
+
+.codeimg {
+	background: url(../image/codeimg.png)no-repeat;
+	background-size: 100% 100%;
+	width: 20px;
+	height: 22px;
+}
+
+.codephone {
+	background: url(../image/MaleUser.png)no-repeat;
+	background-size: cover;
+	width: 15px;
+	height: 22px;
+}
+
+#codeimg {
+	width: 70%;
+}
+
+.posimg {
+	position: absolute;
+	top: 35px;
+	right: 0;
+}
+
+.phone {
+	background: url(../image/lockphone.png) no-repeat;
+	background-size: cover;
+	width: 15px;
+	height: 22px;
+}
+
+
+.iis {
+	position: absolute;
+	top: 35px;
+	right: 3px;
+	background: #4eaefd;
+	border: 1px solid #309ffb;
+	color: #FFFFFF;
+	padding: 2px 10px;
+	border-radius: 5px;
+}
+
+.iis:active {
+	background: #309ffb;
+	border: 1px solid #4eaefd;
+}
+
+.bof:before {
+	content: "*密码为6~25为,用于设备管理";
+	position: absolute;
+	font-size: 10px;
+	color: #c7c7c7;
+	top: 1px;
+	left: 55px;
+}
+
+.padding {
+	padding: 25px 0 15px 0;
+}

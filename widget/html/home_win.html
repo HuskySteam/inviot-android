@@ -1,0 +1,52 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width,initial-scale=1.0"/>
+<meta name="format-detection" content="telephone=no,email=no,date=no,address=no">
+<title>首页</title>
+<link rel="stylesheet" type="text/css" href="../css/aui.css" />
+<link rel="stylesheet" href="../css/index.css" />
+</head>
+<body>
+<header class="aui-bar aui-bar-nav headerDiv" id="header">
+    <a class="aui-pull-left aui-btn" tapmode onclick="openwindow('menu_win','menu_win.html',closetime())"><img src="../image/ico.png" /></a>
+    <div class="aui-title" data-lang="home.win.list">设备列表</div>
+</header>  
+</body>
+<script type="text/javascript" src="../script/jquery-1.8.0.min.js"></script>
+<script type="text/javascript" src="../script/jquery.min.js"></script>
+<script type="text/javascript" src="../script/api.js"></script>
+<script type="text/javascript" src="../script/mui.min.js"></script>
+<script type="text/javascript" src="../script/index.js"></script>
+<script src="../script/layer/layer.js" type="text/javascript"></script>
+<script type="text/javascript" src="../script/jquery.i18n.properties-1.0.9.js"></script>
+<script type="text/javascript">
+    apiready = function() {
+
+        api.parseTapmode();
+	    var header = $api.byId('header');
+	    $api.fixStatusBar(header);
+	    var headerPos = $api.offset(header);
+	    var body_h = api.winHeight;
+		api.openFrame({
+            name: 'home_frame',
+            url: 'home_frame.html',
+            bounces: true,
+            rect: {
+                x: 0,
+                y: headerPos.h,
+                w: 'auto',
+                h: body_h - headerPos.h
+            }
+        });
+        closeWinname('login');
+    };
+    function closetime() {
+        setTimeout(function () {
+            api.closeWin();
+        },1500);
+    }
+</script>
+
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width,initial-scale=1.0"/>
+<meta name="format-detection" content="telephone=no,email=no,date=no,address=no">
+<title>逆变器实时参数详情</title>
+<link rel="stylesheet" type="text/css" href="../css/aui.css" />
+<link rel="stylesheet" href="../css/index.css" />
+</head>
+<body>
+<section class="aui-content">
+    <div class="divTwo">
+        <ul class="aui-list aui-list-in allInList">
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner">
+                    <div class="aui-list-item-title" data-lang="inverter.state">运行状态:</div>
+
+                    <div class="aui-list-item-right"><span class="" id="zhuangtai"></span></div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div class="divThree allInOne">
+        <div class="titleOne" data-lang="inverter.Line">市电</div>
+        <div class="aui-row aui-row-padded allInCard">
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico25.png" />
+                    <h5><span id="shidiandianya">0</span>V</h5>
+                </div>
+                <h6 data-lang="inverter.Volt">电压</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico21.png" />
+                    <h5><span id="shidianpinlv">0</span>Hz</h5>
+                </div>
+                <h6 data-lang="inverter.Freq">频率</h6>
+            </div>
+        </div>
+    </div>
+    <div class="divThree allInOne">
+        <div class="titleOne" data-lang="inverter.Battery">电池</div>
+        <div class="aui-row aui-row-padded allInCard">
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico19.png" />
+                    <h5><span id="dianchidianya">0</span>V</h5>
+                </div>
+                <h6 data-lang="inverter.Volt">电压</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico19.png" />
+                    <h5><span id="chongdiandianliu">--</span>A</h5>
+                </div>
+                <h6 data-lang="inverter.Charging">充电电流</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico18.png" />
+                    <h5><span id="dianchirongliang">0</span>%</h5>
+                </div>
+                <h6 data-lang="inverter.Capacity">电池容量</h6>
+            </div>
+        </div>
+    </div>
+    <div class="divThree allInOne">
+        <div class="titleOne" data-lang="inverter.Output">输出</div>
+        <div class="aui-row aui-row-padded allInCard">
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico17.png" />
+                    <h5><span id="shuchudianya">0</span>V</h5>
+                </div>
+                <h6 data-lang="inverter.Volt">电压</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico21.png" />
+                    <h5><span id="shuchupinlv">0</span>Hz</h5>
+                </div>
+                <h6 data-lang="inverter.Freq">频率</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../image/ico20.png" />
+                    <h5><span id="shuchufuzai">0</span>%</h5>
+                </div>
+                <h6 data-lang="inverter.Load">负载</h6>
+            </div>
+        </div>
+    </div>
+
+</section>
+</body>
+<script type="text/javascript" src="../script/jquery-1.8.0.min.js"></script>
+<script type="text/javascript" src="../script/jquery.min.js"></script>
+<script type="text/javascript" src="../script/api.js"></script>
+<script type="text/javascript" src="../script/echarts.min.js"></script>
+<script type="text/javascript" src="../script/layer/layer.js"></script>
+<script type="text/javascript" src="../script/index.js"></script>
+<script type="text/javascript" src="../script/jquery.i18n.properties-1.0.9.js"></script>
+<script type="text/javascript">
+
+    apiready = function() {
+        var dowmzh='下拉更新...'
+        var texupzh='松开更新...'
+        var dowmen='pull-to-refresh...'
+        var texupen='Release the update...'
+        var  extDown
+        var  textUp
+        if(lang==0){
+            extDown=dowmzh;
+            textUp=texupzh
+        }else {
+            extDown=dowmen;
+            textUp=texupen
+        }
+        var user= $api.getStorage(key);
+        var a=user.id;
+        machtime(a);
+        api.setRefreshHeaderInfo({
+            visible: true,
+            bgColor: '#ccc',
+            textColor: '#fff',
+            textDown: extDown,
+            textUp: textUp,
+            showTime: true
+        }, function(ret, err){
+            setTimeout(function () {
+                clearInterval(time);
+                var user= $api.getStorage(key);
+                var a=user.id;
+                machtime(a);
+                api.refreshHeaderLoadDone();
+            },1000)
+
+        });
+
+
+    }
+
+
+    function machtime(id) {
+        var lei = id.substring(0, 2);
+        var obj = $api.getStorage('cook');
+        var user = obj.email;
+        var userid = obj.id;
+        var P = obj.p;
+        var L = obj.L;
+        var t1 = id.substring(2, 13);
+        var p2 = P.substring(2, 24);
+        var p4 = $.md5(user + userid);
+        var pl = L.substring(2, 24);
+        var K = $.md5(user + userid + id + P + p2 + t1 + p4 + pl + L);
+        $.ajax({
+            type: "post",//方法类型
+            url: Host + '/Arealtime.php',
+            data: {
+                "cid": id,
+                "id": userid,
+                "user": user,
+                "p": P,
+                "K": K
+            },
+            dataType: "json",
+            success: function (result) {
+                if (result.sucessen =='sucessen') {
+                    inverter(result.date);
+
+
+                }
+                else {
+                    if(result.sucessen=='Validation_error'){
+                        clearInterval(time);
+                        var logintistmp;
+                        if(lang==0){
+                            logintistmp=logintiszh;
+                        }else {
+                            logintistmp=logintisen;
+                        }
+                        layer.msg(logintistmp, {
+                            icon:5,
+                            time: 0 //不自动关闭
+                            ,btn: ['OK']
+                            ,yes: function(index){
+                                exit();//退出
+                            }
+                        });
+                    }
+                }
+            },
+            error: function (result) {
+                var tmpzh='设备离线'
+                var tmpen='Equipment offline';
+                var tmp
+                if(lang==0){
+                    tmp=tmpzh;
+                }else {
+                    tmp=tmpen;
+                }
+                document.getElementById("zhuangtai").setAttribute("class","ico0");
+                document.getElementById('zhuangtai').innerText =tmp;
+                $("#shidiandianya").text(0);
+                $("#shidianpinlv").text(0);
+                $("#dianchidianya").text(0);
+                $("#chongdiandianliu").text('--');
+                $("#dianchirongliang").text(0);
+                $("#shuchudianya").text(0);
+                $("#shuchupinlv").text(0);
+                $("#shuchufuzai").text(0);
+            }
+
+        })
+
+
+        clearInterval(time);
+        time=window.setInterval(refreshCount,5000);
+        function refreshCount() {
+            var user= $api.getStorage(key);
+            var a=user.id;
+            machtime(a);
+        }
+    }
+
+</script>
+
+</html>

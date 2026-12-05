@@ -1,0 +1,86 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width,initial-scale=1.0"/>
+<meta name="format-detection" content="telephone=no,email=no,date=no,address=no">
+<title>设置WIFI</title>
+<link rel="stylesheet" type="text/css" href="../css/aui.css" />
+<link rel="stylesheet" href="../css/index.css" />
+</head>
+<body>
+<header class="aui-bar aui-bar-nav  menuHeader1" id="header">
+
+    <div class="aui-pull-left aui-btn" tapmode onclick="closeWin()">
+
+        <img src="../image/ico6.png"><a data-lang="menu.win.B">返回</a>
+    </div>
+    <div class="aui-title" data-lang="setup.wifi.cl">设置WIFI</div>
+</header>
+<section class="aui-content">
+       <div class="divFour ">
+        <ul class="aui-list aui-list-in setUpItem setUpWifi">
+
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner">
+                    <div class="aui-list-item-title" data-lang="setup.winfi">SSID名称</div>
+                    <div class="aui-list-item-right" >
+                        <input class="controText" type="text" id="SSid_name" data-i18n-placeholder="setup.wifi.user" />
+                    </div>
+                </div>
+            </li>
+
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner">
+                    <div class="aui-list-item-title" data-lang="setup.wifi.pass">连接密码</div>
+                    <div class="aui-list-item-right" >
+                        <input class="controText" type="text" id="SSid_pw" data-i18n-placeholder="setup.wifi.pass.p">
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</section>
+<!-- 退出 -->
+<!--<div  class="footerBtn" value="click" tapmode onclick="test()"><span>下一步</span></div>-->
+<div  class="footerBtn" tapmode onclick="wifissid()"><span data-lang="setup.wifi.button">下一步</span></div>
+</body>
+<script type="text/javascript" src="../script/jquery-1.8.0.min.js"></script>
+<script type="text/javascript" src="../script/jquery.min.js"></script>
+<script type="text/javascript" src="../script/api.js"></script>
+<script type="text/javascript" src="../script/layer/layer.js"></script>
+<script type="text/javascript" src="../script/mui.min.js"></script>
+<script type="text/javascript" src="../script/index.js"></script>
+<script type="text/javascript" src="../script/jquery.i18n.properties-1.0.9.js"></script>
+<script type="text/javascript">
+    apiready = function() {
+//        api.parseTapmode();
+        isHost()
+	    var header = $api.byId('header');
+	    $api.fixStatusBar(header);
+//	    var headerPos = $api.offset(header);
+//	    var body_h = api.winHeight;
+//
+//        var exit = $api.byId('exit');
+//
+//        $api.fixTabBar(exit);
+//        var exitPos_h = $api.offset(exit).h;
+//
+//        $("section").css({'padding-top':headerPos.h,'padding-bottom':exitPos_h});
+    };
+    function wifissid() {
+        var SSid_name =document.getElementById('SSid_name').value;
+        var SSid_pw = document.getElementById("SSid_pw").value;
+        if(SSid_name==''){msg('不能为空',5000); return}
+
+        var wifidate = {};
+        wifidate.SSid_name=SSid_name;
+        wifidate.wifi_pw=SSid_pw;
+        $api.setStorage('wifidate',wifidate);
+        wifi_set();
+        openwindow('home_wifi','home_wifi.html');
+    }
+
+</script>
+
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width,initial-scale=1.0"/>
+<meta name="format-detection" content="telephone=no,email=no,date=no,address=no">
+<title>help</title>
+<link rel="stylesheet" type="text/css" href="../css/aui.css" />
+<link rel="stylesheet" href="../css/index.css" />
+</head>
+<body>
+<header class="aui-bar aui-bar-nav headerDiv" id="header">
+
+    <div class="aui-pull-left aui-btn" tapmode onclick="closeWin()">
+
+        <img src="../image/ico6.png"><a data-lang="menu.win.B">返回</a>
+    </div>
+<!--    <a class="aui-pull-left aui-btn" tapmode onclick="closeWin()"><img src="../image/ico6.png" />返回</a>-->
+    <div class="aui-title"data-lang="help.win.About">关于我们</div>
+
+</header>
+
+
+
+
+</body>
+<script type="text/javascript" src="../script/jquery-1.8.0.min.js"></script>
+<script type="text/javascript" src="../script/jquery.min.js"></script>
+<script type="text/javascript" src="../script/api.js"></script>
+<script type="text/javascript" src="../script/index.js"></script>
+<script type="text/javascript" src="../script/jquery.i18n.properties-1.0.9.js"></script>
+<script type="text/javascript">
+
+
+
+    apiready = function() {
+
+        api.parseTapmode();
+        var header = $api.byId('header');
+        $api.fixStatusBar(header);
+        var headerPos = $api.offset(header);
+        var body_h = api.winHeight;
+
+        api.openFrame({
+            name: 'help_frame',
+            url: 'help_frame.html',
+            bounces: true,
+            rect: {
+                x: 0,
+                y: headerPos.h,
+                w: 'auto',
+                h: body_h - headerPos.h
+
+            }
+        });
+    };
+
+
+    //    function closetime() {
+//        setTimeout(function () {
+//            closeWinname('help_win');
+//        },1000);
+//    }
+//    function openAppWin(url){
+//        closetime()
+//        var isAndroid =  api.systemType;  // 比如： ios;
+//
+//        if (isAndroid=='android'){
+//
+//            api.openApp({
+//                androidPkg : 'android.intent.action.VIEW',
+//                mimeType : 'text/html',
+//                uri : url
+//            }, function(ret, err) {
+//                var msg = JSON.stringify(ret);
+//                closeWinname('help_win');
+//
+////                api.alert({
+////                    title : 'openApp',
+////                    msg : msg,
+////                    buttons : ['确定']
+////                });
+//            });
+//        }else{
+//            api.openApp({
+//                iosUrl: url
+//            });
+//
+//    }};
+//    apiready = function() {
+//        openAppWin('http://ser.inverteriot.com:4567/help/');
+//        closeWinname('help_win');
+//    };
+
+
+</script>
+
+</html>

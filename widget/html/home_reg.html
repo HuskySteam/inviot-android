@@ -1,0 +1,78 @@
+
+<!DOCTYPE HTML>
+<html>
+<head>
+<title>注册 </title>
+<meta charset="utf-8" />
+ <link rel="stylesheet" type="text/css" href="../css/bootlogin.css"/>
+    <script type="text/javascript" src="../script/jquery.min.js"></script>
+    <script type="text/javascript" src="../script/layer/layer.js" ></script>
+    <script type="text/javascript" src="../script/Login.js"></script>
+    <script type="text/javascript" src="../script/index.js"></script>
+    <script type="text/javascript" src="../script/mui.min.js"></script>
+    <script type="text/javascript" src="../script/api.js"></script>
+
+    <script type="text/javascript" src="../script/jquery-1.8.0.min.js"></script>
+    <script type="text/javascript" src="../script/jquery.md5.js"></script>
+    <script type="text/javascript" src="../script/jquery.i18n.properties-1.0.9.js"></script>
+
+</head>
+<body class="page-register-v3 layout-full">
+<div class="page animsition vertical-align text-center" style="opacity:1;" data-animsition-in="fade-in" data-animsition-out="fade-out">>
+ <div class="page-content vertical-align-middle">
+      <div class="panel">
+      <div class="panel-body">
+<div class="brand">
+	<h2 class="brand-text font-size-20 margin-top-20" data-lang="login.reg">注册</h2>
+</div>
+            <div class="form-group form-material floating">
+             <input type="email" class="form-control font-size-16"  id="email" data-fv-notempty="true" data-fv-field="email" />
+                        <label class="floating-label font-size-14" data-lang="login.logemai">登录邮箱</label>
+            </div>
+          <div class="form-group form-material floating"  style="height:45px">
+              <input type="text" class="form-control font-size-16 " style="width:50%"; id="yzm" data-fv-notempty="true" data-fv-field="email" />
+              <label class="floating-label font-size-14" data-lang="home.yzm">验证码</label>
+              <button class="btn btn-primary btn-lg margin-top-5" style="width:28%;margin:30px 0px 0px 180px;transform:translateY(-55px); id="send" href="javascript:void (0);" onclick="send()"  data-lang="login.send"  >发送</button>
+          </div>
+                    <div class="form-group form-material floating">
+                        <input type="password" class="form-control font-size-16" id="password"  data-fv-notempty="true" data-lang="login.inputps" data-fv-message="请输入密码" />
+                        <label class="floating-label font-size-14" data-lang="login.pass">密码</label>
+                    </div>
+                    <div class="form-group form-material floating">
+                        <input type="password" class="form-control font-size-16" id="PasswordCheck" data-fv-identical="true" data-fv-identical-field="password"  />
+                        <label class="floating-label font-size-14" data-lang="login.Confirm.pass">密码确认</label>
+                    </div>
+              <button class="btn btn-primary btn-block btn-lg margin-top-40" href="javascript:void (0);" onclick="reg()" data-lang="login.reg">注册</button>
+
+    <p ><a data-lang="login.reg.text">已经有账号了? 去</a> <a  tapmode onclick="openwindow('home_login','home_login.html')"data-lang="login.login">登录</a></p>
+
+
+            </div>
+        </div>
+
+
+
+    </div>
+</div>
+
+<script type="text/javascript">
+       $(function () {
+            $('#send').click(function () {
+                var count = 20;
+                var countdown = setInterval(CountDown, 1000);
+                function CountDown() {
+                    $("#send").attr("disabled", true);
+                    $("#send").val("Please wait " + count + " seconds!");
+                    if (count == 0) {
+                        $("#send").val("Submit").removeAttr("disabled");
+                        clearInterval(countdown);
+                    }
+                    count--;
+                }
+            })
+        });
+
+</script>
+</body>
+
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width,initial-scale=1.0"/>
+    <meta name="format-detection" content="telephone=no,email=no,date=no,address=no">
+    <title>控制器实时参数详情</title>
+    <link rel="stylesheet" type="text/css" href="../../css/aui.css" />
+    <link rel="stylesheet" href="../../css/index.css" />
+</head>
+<body>
+<section class="aui-content">
+    <div class="divTwo">
+        <ul class="aui-list aui-list-in allInList">
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner">
+                    <div class="aui-list-item-title" data-lang="controller.state">运行状态:</div>
+                    <div class="aui-list-item-right"><span class="" id="zhuangtai"></span></div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div class="divThree allInOne">
+        <div class="titleOne" data-lang="controller.PV">太阳能</div>
+        <div class="aui-row aui-row-padded allInCard">
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../../image/ico26.png" />
+                    <h5><span id="pvdianya">0</span>V</h5>
+                </div>
+                <h6 data-lang="controller.Volt">PV电压</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../../image/ico22.png" />
+                    <h5><span id="chongdiangonglv">0</span>W</h5>
+                </div>
+                <h6 data-lang="controller.Power">充电功率</h6>
+            </div>
+        </div>
+    </div>
+    <div class="divThree allInOne">
+        <div class="titleOne" data-lang="controller.Batte">电池</div>
+        <div class="aui-row aui-row-padded allInCard">
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../../image/ico19.png" />
+                    <h5><span id="dianchidianya">0</span>V</h5>
+                </div>
+                <h6 data-lang="controller.Volt">电池电压</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../../image/ico19.png" />
+                    <h5><span id="chongdiandianliu">0</span>A</h5>
+                </div>
+                <h6 data-lang="controller.Charg">充电电流</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../../image/ico23.png" />
+                    <h5><span id="wendu">0</span>℃</h5>
+                </div>
+                <h6 data-lang="controller.Temperature">电池温度</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="divThree allInOne">
+        <div class="titleOne" data-lang="controller.Solar.Energy">发电量</div>
+        <div class="echartsBox">
+            <div class="echartsTab">
+                <span class="on" data-lang="controller.Day">日</span>
+                <span data-lang="controller.Month">月</span>
+                <span data-lang="controller.Year">年</span>
+            </div>
+            <div class="echarts_box">
+                <div class="cur">
+                    <div class="echartsMain" id="echartsDate"></div>
+                </div>
+                <div>
+                    <div class="echartsMain" id="echartsMonth"></div>
+                </div>
+                <div>
+                    <div class="echartsMain" id="echartsYear"></div>
+                </div>
+            </div>
+        </div>
+        <div class="aui-row aui-row-padded allInCard allInCard1">
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../../image/ico16.png" />
+                    <h5><span id="jianpai">0</span>Kg</h5>
+                </div>
+                <h6 data-lang="controller.CO2">今CO2减排</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../../image/ico13.png" />
+                    <h5><span id="rifadianliang">0</span>KWh</h5>
+                </div>
+                <h6 data-lang="controller.Day.Yields">日发电量</h6>
+            </div>
+            <div class="aui-col-xs-4">
+                <div class="allInCardBox">
+                    <img src="../../image/ico14.png" />
+                    <h5><span id="fadianzongling">0</span>KWh</h5>
+                </div>
+                <h6 data-lang="controller.All.Yields">总发电量</h6>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+<script type="text/javascript" src="../../script/jquery-1.8.0.min.js"></script>
+<script type="text/javascript" src="../../script/jquery.min.js"></script>
+<script type="text/javascript" src="../../script/api.js"></script>
+<script type="text/javascript" src="../../script/echarts.min.js"></script>
+<script type="text/javascript" src="./index.js"></script>
+<script type="text/javascript" src="../../script/layer/layer.js"></script>
+<script type="text/javascript" src="../../script/jquery.i18n.properties-1.0.9.js"></script>
+
+
+<script type="text/javascript">
+    apiready = function() {
+        machlinst()
+        var dowmzh='下拉更新...'
+        var texupzh='松开更新...'
+        var dowmen='pull-to-refresh...'
+        var texupen='Release the update...'
+        var  extDown
+        var  textUp
+        if(lang==0){
+            extDown=dowmzh;
+            textUp=texupzh
+        }else {
+            extDown=dowmen;
+            textUp=texupen
+        }
+        api.setRefreshHeaderInfo({
+            visible: true,
+            bgColor: '#ccc',
+            textColor: '#fff',
+            textDown: extDown,
+            textUp: textUp,
+            showTime: true
+        }, function(ret, err){
+            setTimeout(function () {
+                clearInterval(time);
+
+                machlinst()
+                api.refreshHeaderLoadDone();
+            },1000)
+
+        });
+
+    }
+    function machlinst() {
+
+        $.ajax({
+            type: "get",//方法类型
+            url:locHOst+'/readdata',
+            data: {
+            },
+            dataType:"json",
+            success:function(result) {
+                if(result.id.length>10){
+                    if (result.data.length>10){
+                        var cpuid=result.id;
+                        //var data=result.data;
+                        var lei=cpuid.substring(0,2);
+                        if(lei=='01'){
+
+                            inverter(result.data);
+
+                        }
+                        if(lei=='02'){
+
+                            IntegratedMachine(result.data);
+
+                        }
+                        if(lei=='03'||lei=='04'){
+
+                            mppttime(result.data);
+
+                        }
+                    }
+                }
+
+            },
+            error:function (result) {
+                document.getElementById("zhuangtai").setAttribute("class","ico0");
+                document.getElementById('zhuangtai').innerText ="设备离线";
+                $("#pvdianya").text(0);
+                $("#dianchidianya").text(0);
+                $("#chongdiandianliu").text(0);
+                $("#chongdiangonglv").text(0);
+                $("#wendu").text(dianchiwendu);
+                $("#rifadianliang").text(0);
+                $("#fadianzongling").text(0);
+                $("#jianpai").text(0);
+            }
+        });
+        clearInterval(time);
+        time=window.setInterval(refreshCount,3000);
+        function refreshCount() {
+            machlinst()
+        }
+    }//机器列表请求函数
+
+
+
+
+</script>
+
+</html>

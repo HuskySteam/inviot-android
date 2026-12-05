@@ -1,0 +1,156 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width,initial-scale=1.0"/>
+<meta name="format-detection" content="telephone=no,email=no,date=no,address=no">
+<title>一体机设置</title>
+<link rel="stylesheet" type="text/css" href="../css/aui.css" />
+<link rel="stylesheet" href="../css/index.css" />
+    <link rel="stylesheet" href="../css/mui.min.css" />
+    <link rel="stylesheet" href="../css/mui.picker.min.css" />
+</head>
+<body>
+<section class="aui-content contentTwo">
+    <div class="divFour">
+        <ul class="aui-list aui-list-in setUpItem">
+            <li class="aui-list-item  aui-list-item-arrow">
+                <div class="aui-list-item-inner">
+                    <div class="aui-list-item-title" data-lang="allinon.setup.W">工作模式</div>
+                    <div class="aui-list-item-right"><span class="workinMode" id="workinMode" data-lang="allinon.setup.SM">请选择模式</span></div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div class="divFour">
+        <ul class="aui-list aui-list-in setUpItem">
+            <li class="aui-list-item  aui-list-item-arrow">
+                <div class="aui-list-item-inner">
+                    <div class="aui-list-item-title" data-lang="allinon.setup.B.Type">电池类型</div>
+                    <div class="aui-list-item-right" ><span class="batteryType" id="batteryType" data-lang="allinon.setup.ST">请选择类型</span></div>
+                </div>
+            </li>
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner aui-list-item-inner1">
+                    <div class="aui-list-item-title" data-lang="allinon.setup.CVoltage">充电电压</div>
+                    <div class="aui-list-item-right" >
+                        <input class="controText" type="text" id="yichongdiandianya" readonly="readonly" onfocus="edit(this)"  data-i18n-placeholder="allinon.setup.inputv" /></div>
+                </div>
+            </li>
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner aui-list-item-inner1">
+                    <div class="aui-list-item-title" data-lang="allinon.Charging.current">逆变器充电电流</div>
+                    <div class="aui-list-item-right" >
+                        <input class="controText" type="text" id="yinibianqiA" readonly="readonly" onfocus="edit(this)"  data-i18n-placeholder="allinon.setup.inputA" />
+                    </div>
+                </div>
+            </li>
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner aui-list-item-inner1">
+                    <div class="aui-list-item-title" data-lang="allinon.Bat.High">过压保护电压</div>
+                    <div class="aui-list-item-right"  >
+                        <input class="controText" type="text" id="yiguoyadianya" readonly="readonly" onfocus="edit(this)" data-i18n-placeholder="allinon.setup.inputv" />
+                    </div>
+                </div>
+            </li>
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner aui-list-item-inner1">
+                    <div class="aui-list-item-title" data-lang="allinon.Volt.Restore">过压恢复电压</div>
+                    <div class="aui-list-item-right" >
+                        <input class="controText" type="text" id="yiguoyahuifu" readonly="readonly" onfocus="edit(this)"  data-i18n-placeholder="allinon.setup.inputv" />
+                    </div>
+                </div>
+            </li>
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner aui-list-item-inner1">
+                    <div class="aui-list-item-title" data-lang="allinon.setup.BLVL">低压保护电压</div>
+                    <div class="aui-list-item-right" >
+                        <input class="controText" type="text" id="yidiyabaohu" readonly="readonly" onfocus="edit(this)"  data-i18n-placeholder="allinon.setup.inputv" />
+                    </div>
+                </div>
+            </li>
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner aui-list-item-inner1">
+                    <div class="aui-list-item-title" data-lang="allinon.setup.Restore">低压恢复电压</div>
+                    <div class="aui-list-item-right" >
+                        <input class="controText" type="text" id="yidiyahuifu" readonly="readonly" onfocus="edit(this)"  data-i18n-placeholder="allinon.setup.inputv" />
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div class="divFour">
+        <ul class="aui-list aui-list-in controllerList">
+            <li class="aui-list-item">
+           <div class="aui-list-item-inner">
+           <div class="aui-list-item-title" data-lang="allinon.Inverte.On.Off">逆变器开机/关机</div>
+           <div class="aui-list-item-right">
+            <input type="checkbox" class="aui-switch aui-switch-success aui-pull-right shuchu" id="shuchu" checked>
+            </div>
+           </div>
+          </li>
+        </ul>
+    </div>
+    <div class="divFour">
+        <ul class="aui-list aui-list-in setUpItem">
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner aui-list-item-inner1">
+                    <div class="aui-list-item-title" data-lang="allinon.PV.Charging">太阳能充电电流</div>
+                    <div class="aui-list-item-right" >
+                        <input class="controText" type="text" id="yitaiyangnengdianliu" readonly="readonly" onfocus="edit(this)"  data-i18n-placeholder="allinon.setup.inputA" />
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div class="divFour">
+        <ul class="aui-list aui-list-in controllerList">
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner">
+                    <div class="aui-list-item-title" data-lang="allinon.DC.Ouput.On.Off">直流输出开启/关闭</div>
+                    <div class="aui-list-item-right">
+                        <input type="checkbox" class="aui-switch aui-switch-success aui-pull-right zhiliushuc" id="zhiliushuc" checked>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div class="divFour">
+        <ul class="aui-list aui-list-in setUpItem">
+            <li class="aui-list-item">
+                <div class="aui-list-item-inner aui-list-item-inner1">
+                    <div class="aui-list-item-title" data-lang="allinon.Alarm.On.Off">告警音开启/关闭</div>
+                    <div class="aui-list-item-right">
+                        <!--<span class="warningSound" id="warningSound">请选择</span>-->
+                        <input type="checkbox" class="aui-switch aui-switch-success aui-pull-right systemshengyin" id="systemshengyin" checked/>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</section>
+<!--<div class="footerBtn" href="javascript:void (0);" onclick="ytinput()"><span>保存配置数据</span></div>-->
+</body>
+<script type="text/javascript" src="../script/jquery-1.8.0.min.js"></script>
+<script type="text/javascript" src="../script/jquery.min.js"></script>
+<script type="text/javascript" src="../script/api.js"></script>
+<script type="text/javascript" src="../script/index.js"></script>
+<script type="text/javascript" src="../script/mui.min.js"></script>
+<script type="text/javascript" src="../script/layer/layer.js"></script>
+<script type="text/javascript" src="../script/cr.js"></script>
+<script type="text/javascript" src="../script/jquery.i18n.properties-1.0.9.js"></script>
+<script type="text/javascript">
+    apiready = function() {
+
+        var user= $api.getStorage(key);
+        var a=user.id;
+       // ASetList(a);
+        Apush(a)
+    }
+
+
+
+
+</script>
+
+</html>
