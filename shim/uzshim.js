@@ -172,6 +172,181 @@
 
     w.api = api;
 
+    // Requests to http(s) addresses are carried out by the native side, which
+    // is not bound by the browser's cross-origin and local-network rules and can
+    // reach the inverter's hotspot over Wi-Fi while mobile data is on. Requests
+    // for bundled files still use the browser's own XMLHttpRequest.
+    if (uz.http && w.XMLHttpRequest) { installHttp(); }
+
+    function installHttp() {
+        var RealXHR = w.XMLHttpRequest;
+        var pending = {}, seq = 0;
+        var EVENTS = ['readystatechange', 'loadstart', 'progress', 'load', 'error', 'timeout', 'abort', 'loadend'];
+
+        w.__uzHttpDone = function (id, result) {
+            var x = pending[id];
+            if (x) { delete pending[id]; x._done(result); }
+        };
+
+        function XHR() {
+            this._real = null;      // set when the request is for a bundled file
+            this._native = false;
+            this._state = 0;
+            this._res = null;
+            this._req = null;
+            this._sent = false;
+            this._timer = null;
+            this._on = {};          // onload, onerror, ... as assigned by the page
+            this._listeners = {};
+            this._props = { responseType: '', withCredentials: false, timeout: 0 };
+            this.upload = {};
+        }
+        var P = XHR.prototype;
+        ['UNSENT', 'OPENED', 'HEADERS_RECEIVED', 'LOADING', 'DONE'].forEach(function (n, i) { XHR[n] = P[n] = i; });
+
+        EVENTS.forEach(function (type) {
+            Object.defineProperty(P, 'on' + type, {
+                get: function () { return this._on[type] || null; },
+                set: function (fn) { this._on[type] = fn; }
+            });
+        });
+        Object.keys({ responseType: 1, withCredentials: 1, timeout: 1 }).forEach(function (name) {
+            Object.defineProperty(P, name, {
+                get: function () { return this._props[name]; },
+                set: function (v) {
+                    this._props[name] = v;
+                    if (this._real) { try { this._real[name] = v; } catch (e) {} }
+                }
+            });
+        });
+        function reader(name, fn) {
+            Object.defineProperty(P, name, {
+                get: function () { return this._real ? this._real[name] : fn.call(this); }
+            });
+        }
+        reader('readyState', function () { return this._state; });
+        reader('status', function () { return this._res ? this._res.status : 0; });
+        reader('statusText', function () { return this._res ? (this._res.statusText || '') : ''; });
+        reader('responseURL', function () { return this._req ? this._req.url : ''; });
+        reader('responseXML', function () { return null; });
+        reader('responseText', function () {
+            return (this._state === 4 && this._res) ? (this._res.body || '') : '';
+        });
+        reader('response', function () {
+            var text = (this._state === 4 && this._res) ? (this._res.body || '') : '';
+            if (this._props.responseType === 'json') {
+                try { return JSON.parse(text); } catch (e) { return null; }
+            }
+            return text;
+        });
+
+        P._fire = function (type, ev) {
+            ev = ev || { type: type, target: this, currentTarget: this };
+            var fn = this._on[type];
+            if (typeof fn === 'function') { fn.call(this, ev); }
+            (this._listeners[type] || []).slice().forEach(function (l) { l.call(this, ev); }, this);
+        };
+        P.addEventListener = function (type, fn) {
+            (this._listeners[type] = this._listeners[type] || []).push(fn);
+        };
+        P.removeEventListener = function (type, fn) {
+            var list = this._listeners[type] || [], i = list.indexOf(fn);
+            if (i >= 0) { list.splice(i, 1); }
+        };
+        P._setState = function (n) { this._state = n; this._fire('readystatechange'); };
+
+        P.open = function (method, url, async, user, password) {
+            var target = new URL(String(url), location.href);
+            if (target.protocol !== 'http:' && target.protocol !== 'https:') {
+                var self = this, real = this._real = new RealXHR();
+                this._native = false;
+                EVENTS.forEach(function (type) {
+                    real.addEventListener(type, function (ev) { self._fire(type, ev); });
+                });
+                real.open(method, url, async !== false, user, password);
+                for (var k in this._props) {
+                    if (this._props[k]) { try { real[k] = this._props[k]; } catch (e) {} }
+                }
+                return;
+            }
+            this._real = null;
+            this._native = true;
+            this._res = null;
+            this._sent = false;
+            this._req = { method: String(method || 'GET').toUpperCase(), url: target.href, async: async !== false, headers: {} };
+            this._setState(1);
+        };
+        P.setRequestHeader = function (name, value) {
+            if (this._real) { return this._real.setRequestHeader(name, value); }
+            if (!this._req) { throw new Error('InvalidStateError'); }
+            var h = this._req.headers;
+            h[name] = (name in h) ? h[name] + ', ' + value : String(value);
+        };
+        P.overrideMimeType = function (mime) {
+            if (this._real) { this._real.overrideMimeType(mime); }
+        };
+        P.send = function (body) {
+            if (this._real) { return this._real.send(body); }
+            if (!this._req || this._sent) { throw new Error('InvalidStateError'); }
+            this._sent = true;
+            var r = this._req, self = this;
+            var data = (body === undefined || body === null) ? null : String(body);
+            var limit = Number(this._props.timeout) || 0;
+            if (!r.async) {
+                this._done(JSON.parse(uz.httpSync(r.method, r.url, JSON.stringify(r.headers), data, limit)));
+                return;
+            }
+            var id = ++seq;
+            this._id = id;
+            pending[id] = this;
+            this._fire('loadstart');
+            uz.http(id, r.method, r.url, JSON.stringify(r.headers), data, limit);
+            if (limit > 0) {
+                // The native side stops at the same limit; this is the backstop.
+                this._timer = setTimeout(function () {
+                    if (pending[id]) { delete pending[id]; self._done({ status: 0, timedOut: true }); }
+                }, limit + 1500);
+            }
+        };
+        P._done = function (result) {
+            if (this._timer) { clearTimeout(this._timer); this._timer = null; }
+            this._res = result || { status: 0 };
+            var ok = this._res.status > 0;
+            if (ok) { this._setState(2); this._setState(3); }
+            this._setState(4);
+            this._fire(ok ? 'load' : (this._res.timedOut ? 'timeout' : 'error'));
+            this._fire('loadend');
+        };
+        P.abort = function () {
+            if (this._real) { return this._real.abort(); }
+            if (this._timer) { clearTimeout(this._timer); this._timer = null; }
+            var live = this._sent && this._state !== 4;
+            if (this._id) { delete pending[this._id]; }
+            this._res = null;
+            this._sent = false;
+            if (live) {
+                this._setState(4);
+                this._fire('abort');
+                this._fire('loadend');
+            }
+            this._state = 0;
+        };
+        P.getAllResponseHeaders = function () {
+            if (this._real) { return this._real.getAllResponseHeaders(); }
+            return this._res ? (this._res.headers || '') : '';
+        };
+        P.getResponseHeader = function (name) {
+            if (this._real) { return this._real.getResponseHeader(name); }
+            var want = String(name).toLowerCase() + ':', found = [];
+            this.getAllResponseHeaders().split('\r\n').forEach(function (line) {
+                if (line.toLowerCase().indexOf(want) === 0) { found.push(line.slice(want.length).trim()); }
+            });
+            return found.length ? found.join(', ') : null;
+        };
+
+        w.XMLHttpRequest = XHR;
+    }
+
     // The engine calls apiready() once the page has loaded.
     var fired = false;
     function ready() {

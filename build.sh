@@ -10,8 +10,8 @@ ANDROID_JAR="$SDK/platforms/${PLATFORM:-android-36.1}/android.jar"
 export JAVA_HOME="${JAVA_HOME:-C:/Program Files/Android/Android Studio/jbr}"
 JBIN="$JAVA_HOME/bin"
 
-VERSION_NAME="2.19-m2"   # 2.19 is the version the original web code reports
-VERSION_CODE=2
+VERSION_NAME="2.19-m3"   # 2.19 is the version the original web code reports
+VERSION_CODE=3
 KEYSTORE="signing.keystore"
 KEYPASS="inviot-local"
 

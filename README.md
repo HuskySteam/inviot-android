@@ -24,6 +24,16 @@ It installs next to the original app, under its own name
 - In local mode the app stays on the inverter's Wi-Fi hotspot even though that
   hotspot has no internet.
 
+## Connection test and log
+
+Press and hold the app icon and choose **Connection test**. It shows whether
+the cloud server and the inverter's hotspot (192.168.4.1) can be reached, and
+**Share** sends that result together with the recent log.
+
+The log records requests (address without the query part, never the body),
+page errors, crashes and Wi-Fi changes. It lives in the app's private storage
+and is capped at about half a megabyte.
+
 ## Build
 
 Needs the Android SDK (build-tools 36, platform 36) and a JDK. From Git Bash:

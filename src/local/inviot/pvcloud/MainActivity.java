@@ -2,6 +2,7 @@ package local.inviot.pvcloud;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -19,8 +20,11 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.webkit.ConsoleMessage;
+import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -35,8 +39,26 @@ import android.window.OnBackInvokedDispatcher;
 
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.RandomAccessFile;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * Hosts the original APICloud web pages without the APICloud engine.
@@ -68,9 +90,15 @@ public class MainActivity extends Activity {
     private volatile int stageW;
     private volatile int stageH;
 
+    private static final String ACTION_DIAG = "local.inviot.pvcloud.DIAG";
+    private static final String CLOUD_TEST = "http://ms1.inverteriot.com:4567/datetime.php";
+    private static final String LOCAL_TEST = "http://192.168.4.1/readdata";
+
+    private final ExecutorService io = Executors.newCachedThreadPool();
     private ConnectivityManager cm;
     private ConnectivityManager.NetworkCallback wifiWatch;
-    private Network boundWifi;
+    private volatile Network wifiNet;
+    private String userAgent;
     private OnBackInvokedCallback backCallback;
 
     private static final class Win {
@@ -95,6 +123,15 @@ public class MainActivity extends Activity {
         density = getResources().getDisplayMetrics().density;
         store = getSharedPreferences("uzstore", MODE_PRIVATE);
         cm = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+        logFile = new File(getFilesDir(), "log.txt");
+        Thread.UncaughtExceptionHandler previous = Thread.getDefaultUncaughtExceptionHandler();
+        Thread.setDefaultUncaughtExceptionHandler((thread, error) -> {
+            log("CRASH " + android.util.Log.getStackTraceString(error));
+            if (previous != null) {
+                previous.uncaughtException(thread, error);
+            }
+        });
+        log("start, Android " + Build.VERSION.RELEASE + ", " + Build.MANUFACTURER + " " + Build.MODEL);
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.WHITE);
@@ -132,6 +169,17 @@ public class MainActivity extends Activity {
                     OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCallback);
         }
         watchWifi();
+        if (ACTION_DIAG.equals(getIntent().getAction())) {
+            runDiagnostics();
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (ACTION_DIAG.equals(intent.getAction())) {
+            runDiagnostics();
+        }
     }
 
     // ---------------------------------------------------------------- layout
@@ -269,6 +317,7 @@ public class MainActivity extends Activity {
             }
             return;
         }
+        log("open window " + name + " " + url.substring(BASE.length()));
         w = new Win();
         w.name = name;
         w.url = url;
@@ -371,8 +420,23 @@ public class MainActivity extends Activity {
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.setVerticalScrollBarEnabled(false);
         web.setHorizontalScrollBarEnabled(false);
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage m) {
+                if (m.messageLevel() == ConsoleMessage.MessageLevel.ERROR) {
+                    String src = m.sourceId() == null ? "" : m.sourceId();
+                    log("page error " + src.substring(src.lastIndexOf('/') + 1) + ":" + m.lineNumber()
+                            + " " + m.message());
+                }
+                return false;
+            }
+        });
         web.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                log("load failed " + shortUrl(request.getUrl().toString()) + " " + error.getDescription());
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String target = request.getUrl().toString();
@@ -388,6 +452,9 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
+        if (userAgent == null) {
+            userAgent = s.getUserAgentString();
+        }
         web.addJavascriptInterface(new Bridge(p), "__uz");
         p.web = web;
         web.loadUrl(url);
@@ -517,6 +584,23 @@ public class MainActivity extends Activity {
             ui(MainActivity.this::reboot);
         }
 
+        /** Runs one of the page's HTTP requests natively; the answer goes to __uzHttpDone. */
+        @JavascriptInterface
+        public void http(int id, String method, String url, String headersJson, String body,
+                int timeoutMs) {
+            io.execute(() -> {
+                String result = request(method, url, headersJson, body, timeoutMs);
+                ui(() -> page.web.evaluateJavascript(
+                        "window.__uzHttpDone&&__uzHttpDone(" + id + "," + result + ")", null));
+            });
+        }
+
+        @JavascriptInterface
+        public String httpSync(String method, String url, String headersJson, String body,
+                int timeoutMs) {
+            return request(method, url, headersJson, body, timeoutMs);
+        }
+
         @JavascriptInterface
         public void toast(String msg) {
             ui(() -> Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT).show());
@@ -556,9 +640,9 @@ public class MainActivity extends Activity {
 
     /**
      * "Local" mode talks to the inverter's own Wi-Fi hotspot at 192.168.4.1.
-     * That hotspot has no internet, so current Android keeps sending the app's
-     * traffic over mobile data and the inverter is never reached. While the
-     * connected Wi-Fi has no working internet, tie the app to it.
+     * That hotspot has no internet, so current Android keeps the phone's
+     * traffic on mobile data. Remember the Wi-Fi network so requests to
+     * private addresses can be sent over it directly.
      */
     private void watchWifi() {
         NetworkRequest wifi = new NetworkRequest.Builder()
@@ -567,22 +651,16 @@ public class MainActivity extends Activity {
                 .build();
         wifiWatch = new ConnectivityManager.NetworkCallback() {
             @Override
-            public void onCapabilitiesChanged(Network network, NetworkCapabilities caps) {
-                boolean online = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
-                if (!online) {
-                    boundWifi = network;
-                    cm.bindProcessToNetwork(network);
-                } else if (network.equals(boundWifi)) {
-                    boundWifi = null;
-                    cm.bindProcessToNetwork(null);
-                }
+            public void onAvailable(Network network) {
+                wifiNet = network;
+                log("wifi connected");
             }
 
             @Override
             public void onLost(Network network) {
-                if (network.equals(boundWifi)) {
-                    boundWifi = null;
-                    cm.bindProcessToNetwork(null);
+                if (network.equals(wifiNet)) {
+                    wifiNet = null;
+                    log("wifi lost");
                 }
             }
         };
@@ -590,6 +668,249 @@ public class MainActivity extends Activity {
             cm.registerNetworkCallback(wifi, wifiWatch);
         } catch (RuntimeException e) {
             wifiWatch = null;
+        }
+    }
+
+    private static boolean isPrivateAddress(String host) {
+        return host != null && host.matches(
+                "(10\\.|192\\.168\\.|169\\.254\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.)[0-9.]+");
+    }
+
+    /**
+     * Performs an HTTP request for a page and returns a JSON object with
+     * status, statusText, headers and body, or with error when nothing came back.
+     * Doing this here instead of in the WebView keeps it clear of the browser's
+     * cross-origin and local-network rules and lets it choose the Wi-Fi network.
+     */
+    private String request(String method, String url, String headersJson, String body, int timeoutMs) {
+        JSONObject out = new JSONObject();
+        HttpURLConnection c = null;
+        long began = System.currentTimeMillis();
+        String via = "default";
+        try {
+            URL u = new URL(url);
+            String scheme = u.getProtocol();
+            if (!"http".equals(scheme) && !"https".equals(scheme)) {
+                throw new IllegalArgumentException("unsupported address");
+            }
+            boolean local = isPrivateAddress(u.getHost());
+            Network wifi = wifiNet;
+            via = local ? (wifi != null ? "wifi" : "default, no wifi") : "default";
+            c = (HttpURLConnection) (local && wifi != null ? wifi.openConnection(u) : u.openConnection());
+            c.setRequestMethod(method == null || method.isEmpty() ? "GET" : method.toUpperCase());
+            c.setConnectTimeout(timeoutMs > 0 ? timeoutMs : 15000);
+            c.setReadTimeout(timeoutMs > 0 ? timeoutMs : 30000);
+            c.setUseCaches(false);
+            if (userAgent != null) {
+                c.setRequestProperty("User-Agent", userAgent);
+            }
+            if (local) {
+                c.setRequestProperty("Connection", "close"); // small embedded servers handle reuse badly
+            }
+            JSONObject headers = new JSONObject(headersJson == null || headersJson.isEmpty() ? "{}" : headersJson);
+            for (Iterator<String> it = headers.keys(); it.hasNext();) {
+                String name = it.next();
+                c.setRequestProperty(name, headers.getString(name));
+            }
+            String cookie = CookieManager.getInstance().getCookie(url);
+            if (cookie != null && !cookie.isEmpty()) {
+                c.setRequestProperty("Cookie", cookie);
+            }
+            String verb = c.getRequestMethod();
+            if (body != null && !"GET".equals(verb) && !"HEAD".equals(verb)) {
+                byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
+                c.setDoOutput(true);
+                c.setFixedLengthStreamingMode(bytes.length);
+                try (OutputStream os = c.getOutputStream()) {
+                    os.write(bytes);
+                }
+            }
+
+            int status = c.getResponseCode();
+            StringBuilder raw = new StringBuilder();
+            for (Map.Entry<String, List<String>> h : c.getHeaderFields().entrySet()) {
+                if (h.getKey() == null) {
+                    continue;
+                }
+                for (String v : h.getValue()) {
+                    raw.append(h.getKey().toLowerCase()).append(": ").append(v).append("\r\n");
+                    if ("set-cookie".equalsIgnoreCase(h.getKey())) {
+                        CookieManager.getInstance().setCookie(url, v);
+                    }
+                }
+            }
+            InputStream in = status >= 400 ? c.getErrorStream() : c.getInputStream();
+            ByteArrayOutputStream buf = new ByteArrayOutputStream();
+            if (in != null) {
+                byte[] chunk = new byte[8192];
+                for (int n; (n = in.read(chunk)) > 0;) {
+                    buf.write(chunk, 0, n);
+                }
+                in.close();
+            }
+            out.put("status", status);
+            out.put("statusText", c.getResponseMessage() == null ? "" : c.getResponseMessage());
+            out.put("headers", raw.toString());
+            out.put("body", new String(buf.toByteArray(), charsetOf(c.getContentType())));
+            log(method + " " + shortUrl(url) + " -> " + status + ", " + buf.size() + " bytes, "
+                    + (System.currentTimeMillis() - began) + " ms, " + via);
+        } catch (Exception e) {
+            try {
+                out.put("status", 0);
+                out.put("error", e.getClass().getSimpleName() + ": " + e.getMessage());
+                log(method + " " + shortUrl(url) + " FAILED after " + (System.currentTimeMillis() - began)
+                        + " ms, " + via + ": " + e.getClass().getSimpleName() + ": " + e.getMessage());
+            } catch (Exception ignored) {
+                // cannot happen with string values
+            }
+        } finally {
+            if (c != null) {
+                c.disconnect();
+            }
+        }
+        return out.toString();
+    }
+
+    private static Charset charsetOf(String contentType) {
+        if (contentType != null) {
+            int i = contentType.toLowerCase().indexOf("charset=");
+            if (i >= 0) {
+                String name = contentType.substring(i + 8).split(";")[0].trim().replace("\"", "");
+                try {
+                    return Charset.forName(name);
+                } catch (RuntimeException ignored) {
+                    // fall through to UTF-8
+                }
+            }
+        }
+        return StandardCharsets.UTF_8;
+    }
+
+    // ------------------------------------------------------------------- log
+
+    private static final long LOG_LIMIT = 256 * 1024;
+    private File logFile;
+
+    /**
+     * Appends a line to a small log in the app's private storage. At 256 KB the
+     * file becomes log.old.txt and a new one starts, so the log never takes more
+     * than about half a megabyte. Addresses are logged without their query part,
+     * and request bodies not at all, so no passwords end up in it.
+     */
+    private synchronized void log(String line) {
+        if (logFile == null) {
+            return;
+        }
+        try {
+            if (logFile.length() > LOG_LIMIT) {
+                File old = new File(logFile.getParentFile(), "log.old.txt");
+                old.delete();
+                logFile.renameTo(old);
+            }
+            String stamp = new SimpleDateFormat("MM-dd HH:mm:ss.SSS", Locale.US).format(new Date());
+            try (FileOutputStream os = new FileOutputStream(logFile, true)) {
+                os.write((stamp + " " + line + "\n").getBytes(StandardCharsets.UTF_8));
+            }
+        } catch (Exception ignored) {
+            // logging must never break the app
+        }
+    }
+
+    private static String shortUrl(String url) {
+        int q = url.indexOf('?');
+        return q < 0 ? url : url.substring(0, q) + "?\u2026";
+    }
+
+    /** The last part of the log, for sharing. */
+    private synchronized String logTail(int maxBytes) {
+        StringBuilder sb = new StringBuilder();
+        File[] parts = {new File(logFile.getParentFile(), "log.old.txt"), logFile};
+        for (File part : parts) {
+            try (RandomAccessFile raf = new RandomAccessFile(part, "r")) {
+                long from = Math.max(0, raf.length() - maxBytes);
+                raf.seek(from);
+                byte[] data = new byte[(int) (raf.length() - from)];
+                raf.readFully(data);
+                sb.append(new String(data, StandardCharsets.UTF_8));
+            } catch (Exception ignored) {
+                // that part does not exist yet
+            }
+        }
+        int cut = sb.length() - maxBytes;
+        if (cut > 0) {
+            int nl = sb.indexOf("\n", cut);
+            sb.delete(0, nl < 0 ? cut : nl + 1);
+        }
+        return sb.toString();
+    }
+
+    // ----------------------------------------------------------- diagnostics
+
+    /** "Connection test" from the app icon's long-press menu. */
+    private void runDiagnostics() {
+        Toast.makeText(this, "Testing connection\u2026", Toast.LENGTH_SHORT).show();
+        io.execute(() -> {
+            StringBuilder r = new StringBuilder();
+            try {
+                r.append("InvIoT ").append(getPackageManager().getPackageInfo(getPackageName(), 0).versionName);
+            } catch (Exception ignored) {
+                r.append("InvIoT");
+            }
+            r.append("\nAndroid ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT)
+                    .append("), ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL);
+            try {
+                android.content.pm.PackageInfo wv = WebView.getCurrentWebViewPackage();
+                r.append("\nWebView ").append(wv == null ? "?" : wv.versionName);
+            } catch (RuntimeException ignored) {
+                // not essential
+            }
+            r.append("\n\nDefault network: ").append(describe(cm.getActiveNetwork()));
+            r.append("\nWi-Fi network: ").append(describe(wifiNet));
+            r.append("\n\nCloud server\n").append(probe(CLOUD_TEST));
+            r.append("\n\nInverter hotspot (192.168.4.1)\n").append(probe(LOCAL_TEST));
+            String report = r.toString();
+            runOnUiThread(() -> {
+                if (destroyed || isFinishing()) {
+                    return;
+                }
+                new AlertDialog.Builder(this)
+                        .setTitle("Connection test")
+                        .setMessage(report)
+                        .setPositiveButton("Share", (d, w) -> startActivity(Intent.createChooser(
+                                new Intent(Intent.ACTION_SEND).setType("text/plain")
+                                        .putExtra(Intent.EXTRA_TEXT, report + "\n\n--- recent log ---\n"
+                                                + logTail(40 * 1024)), "Share")))
+                        .setNegativeButton("Close", null)
+                        .show();
+            });
+        });
+    }
+
+    private String describe(Network n) {
+        NetworkCapabilities c = n == null ? null : cm.getNetworkCapabilities(n);
+        if (c == null) {
+            return "none";
+        }
+        String kind = c.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ? "Wi-Fi"
+                : c.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ? "mobile data" : "other";
+        return kind + (c.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+                ? ", internet works" : ", no internet");
+    }
+
+    private String probe(String url) {
+        long t0 = System.currentTimeMillis();
+        String json = request("GET", url, "{}", null, 6000);
+        long ms = System.currentTimeMillis() - t0;
+        try {
+            JSONObject o = new JSONObject(json);
+            if (o.has("error")) {
+                return "FAILED after " + ms + " ms: " + o.getString("error");
+            }
+            String body = o.optString("body").trim();
+            return "OK, HTTP " + o.getInt("status") + " in " + ms + " ms: "
+                    + (body.length() > 160 ? body.substring(0, 160) + "\u2026" : body);
+        } catch (Exception e) {
+            return "FAILED: " + e.getMessage();
         }
     }
 
@@ -632,8 +953,8 @@ public class MainActivity extends Activity {
             } catch (RuntimeException ignored) {
                 // already gone
             }
-            cm.bindProcessToNetwork(null);
         }
+        io.shutdownNow();
         if (Build.VERSION.SDK_INT >= 33 && backCallback != null) {
             getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCallback);
         }
