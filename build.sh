@@ -10,8 +10,8 @@ ANDROID_JAR="$SDK/platforms/${PLATFORM:-android-36.1}/android.jar"
 export JAVA_HOME="${JAVA_HOME:-C:/Program Files/Android/Android Studio/jbr}"
 JBIN="$JAVA_HOME/bin"
 
-VERSION_NAME="2.19-m1"   # 2.19 is the version the original web code reports
-VERSION_CODE=1
+VERSION_NAME="2.19-m2"   # 2.19 is the version the original web code reports
+VERSION_CODE=2
 KEYSTORE="signing.keystore"
 KEYPASS="inviot-local"
 
@@ -24,7 +24,7 @@ cat shim/uzshim.js widget/script/api.js > build/assets/widget/script/api.js
 
 "$BT/aapt2.exe" compile --dir res -o build/res.zip
 "$BT/aapt2.exe" link -o build/unaligned.apk -I "$ANDROID_JAR" \
-    --manifest AndroidManifest.xml -A build/assets \
+    --manifest AndroidManifest.xml \
     --min-sdk-version 24 --target-sdk-version 36 \
     --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
     build/res.zip
@@ -35,6 +35,9 @@ cat shim/uzshim.js widget/script/api.js > build/assets/widget/script/api.js
 "$BT/d8.bat" --release --min-api 24 --lib "$ANDROID_JAR" --output build/dex \
     $(find build/classes -name '*.class')
 (cd build/dex && "$BT/aapt.exe" add ../unaligned.apk classes.dex > /dev/null)
+# "aapt2 link -A" on Windows writes backslashes into the asset names, and
+# Android then cannot find the pages. Add them by name, with forward slashes.
+(cd build && find assets -type f -print0 | xargs -0 "$BT/aapt.exe" add unaligned.apk > /dev/null)
 
 "$BT/zipalign.exe" -f -P 16 4 build/unaligned.apk build/aligned.apk
 
