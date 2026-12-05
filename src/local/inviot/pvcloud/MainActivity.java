@@ -91,6 +91,7 @@ public class MainActivity extends Activity {
     private volatile int stageH;
 
     private static final String ACTION_DIAG = "local.inviot.pvcloud.DIAG";
+    private static final String ACTION_LOG = "local.inviot.pvcloud.LOG";
     private static final String CLOUD_TEST = "http://ms1.inverteriot.com:4567/datetime.php";
     private static final String LOCAL_TEST = "http://192.168.4.1/readdata";
 
@@ -169,17 +170,13 @@ public class MainActivity extends Activity {
                     OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCallback);
         }
         watchWifi();
-        if (ACTION_DIAG.equals(getIntent().getAction())) {
-            runDiagnostics();
-        }
+        handleShortcut(getIntent());
     }
 
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (ACTION_DIAG.equals(intent.getAction())) {
-            runDiagnostics();
-        }
+        handleShortcut(intent);
     }
 
     // ---------------------------------------------------------------- layout
@@ -340,6 +337,7 @@ public class MainActivity extends Activity {
         for (Page f : new ArrayList<>(w.frames.values())) {
             closeFrame(f);
         }
+        log("close window " + w.name);
         destroy(w.page);
         stage.removeView(w.box);
         wins.remove(w);
@@ -351,6 +349,7 @@ public class MainActivity extends Activity {
         if (destroyed || name.isEmpty() || !url.startsWith(BASE) || !wins.contains(w)) {
             return;
         }
+        log("open frame " + name + " in " + w.name + " " + url.substring(BASE.length()));
         Page old = w.frames.get(name);
         if (old != null) {
             closeFrame(old);
@@ -602,6 +601,12 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void log(String msg) {
+            String where = page.frameName == null ? page.win.name : page.frameName;
+            MainActivity.this.log("[" + where + "] " + (msg.length() > 300 ? msg.substring(0, 300) : msg));
+        }
+
+        @JavascriptInterface
         public void toast(String msg) {
             ui(() -> Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT).show());
         }
@@ -752,8 +757,11 @@ public class MainActivity extends Activity {
             out.put("statusText", c.getResponseMessage() == null ? "" : c.getResponseMessage());
             out.put("headers", raw.toString());
             out.put("body", new String(buf.toByteArray(), charsetOf(c.getContentType())));
+            String text = out.getString("body");
             log(method + " " + shortUrl(url) + " -> " + status + ", " + buf.size() + " bytes, "
-                    + (System.currentTimeMillis() - began) + " ms, " + via);
+                    + (System.currentTimeMillis() - began) + " ms, " + via
+                    // What the inverter answered helps with faults; cloud answers hold account data.
+                    + (local ? ": " + (text.length() > 200 ? text.substring(0, 200) + "..." : text) : ""));
         } catch (Exception e) {
             try {
                 out.put("status", 0);
@@ -844,6 +852,19 @@ public class MainActivity extends Activity {
         return sb.toString();
     }
 
+    private void handleShortcut(Intent intent) {
+        if (ACTION_DIAG.equals(intent.getAction())) {
+            runDiagnostics();
+        } else if (ACTION_LOG.equals(intent.getAction())) {
+            shareText("InvIoT log\n" + logTail(60 * 1024));
+        }
+    }
+
+    private void shareText(String text) {
+        startActivity(Intent.createChooser(
+                new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Share"));
+    }
+
     // ----------------------------------------------------------- diagnostics
 
     /** "Connection test" from the app icon's long-press menu. */
@@ -919,6 +940,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        log("app to foreground");
         for (Win w : wins) {
             w.page.web.onResume();
             for (Page f : w.frames.values()) {
@@ -933,6 +955,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        log("app to background");
         for (Win w : wins) {
             w.page.web.onPause();
             for (Page f : w.frames.values()) {

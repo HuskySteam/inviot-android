@@ -24,15 +24,20 @@ It installs next to the original app, under its own name
 - In local mode the app stays on the inverter's Wi-Fi hotspot even though that
   hotspot has no internet.
 
-## Connection test and log
+## Log and connection test
 
-Press and hold the app icon and choose **Connection test**. It shows whether
-the cloud server and the inverter's hotspot (192.168.4.1) can be reached, and
-**Share** sends that result together with the recent log.
+The app keeps a log the whole time it is in use: which screens open, what is
+tapped (the label only, never typed text), messages the app shows, every
+request (address without the query part, never what was sent), what the
+inverter answered in local mode, page errors, crashes and Wi-Fi changes. It
+lives in the app's private storage and is capped at about half a megabyte;
+the oldest part is dropped when it fills up.
 
-The log records requests (address without the query part, never the body),
-page errors, crashes and Wi-Fi changes. It lives in the app's private storage
-and is capped at about half a megabyte.
+Press and hold the app icon for two shortcuts:
+
+- **Share log** sends the recent log.
+- **Connection test** checks whether the cloud server and the inverter's
+  hotspot (192.168.4.1) can be reached, and can share the result with the log.
 
 ## Build
 

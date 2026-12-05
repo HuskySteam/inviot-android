@@ -347,6 +347,34 @@
         w.XMLHttpRequest = XHR;
     }
 
+    // Usage log: what was tapped and what messages the app showed. Typed text
+    // is never recorded, only the label of the thing that was tapped.
+    if (uz.log) {
+        var note = function (msg) { try { uz.log(String(msg)); } catch (e) {} };
+        document.addEventListener('click', function (e) {
+            var el = e.target, hops = 0;
+            while (el && el.nodeType === 1 && hops++ < 4 && !el.onclick && !el.getAttribute('onclick') &&
+                    !/^(A|BUTTON|INPUT|LI|SELECT)$/.test(el.tagName)) {
+                el = el.parentNode;
+            }
+            if (!el || el.nodeType !== 1) { el = e.target; }
+            var label = /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)
+                ? (el.type || el.tagName.toLowerCase()) + (el.id ? '#' + el.id : '')
+                : (el.innerText || el.getAttribute('alt') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+            var call = (el.getAttribute && el.getAttribute('onclick')) || '';
+            note('tap ' + el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') +
+                (label ? ' "' + label + '"' : '') + (call ? ' -> ' + call.slice(0, 60) : ''));
+        }, true);
+        w.addEventListener('load', function () {
+            // Messages shown through the app's pop-up library.
+            if (w.layer && typeof w.layer.msg === 'function') {
+                var msg = w.layer.msg;
+                w.layer.msg = function (text) { note('message "' + text + '"'); return msg.apply(this, arguments); };
+            }
+        });
+        w.addEventListener('unhandledrejection', function (e) { note('error ' + (e.reason && e.reason.message || e.reason)); });
+    }
+
     // The engine calls apiready() once the page has loaded.
     var fired = false;
     function ready() {

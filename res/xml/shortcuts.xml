@@ -10,4 +10,14 @@
             android:targetPackage="local.inviot.pvcloud"
             android:targetClass="local.inviot.pvcloud.MainActivity" />
     </shortcut>
+    <shortcut
+        android:shortcutId="log"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/share_log">
+        <intent
+            android:action="local.inviot.pvcloud.LOG"
+            android:targetPackage="local.inviot.pvcloud"
+            android:targetClass="local.inviot.pvcloud.MainActivity" />
+    </shortcut>
 </shortcuts>
