@@ -176,7 +176,43 @@
     // is not bound by the browser's cross-origin and local-network rules and can
     // reach the inverter's hotspot over Wi-Fi while mobile data is on. Requests
     // for bundled files still use the browser's own XMLHttpRequest.
-    if (uz.http && w.XMLHttpRequest) { installHttp(); }
+    // Requests go through the phone's own browser engine, exactly as in the
+    // original app. Sending them from native code instead (builds m3 to m6)
+    // broke the inverter's Wi-Fi setup, so installHttp() below is not used.
+    if (w.XMLHttpRequest) { logRequests(); }
+
+    function logRequests() {
+        var X = w.XMLHttpRequest.prototype, open = X.open, send = X.send;
+        X.open = function (method, url) {
+            try {
+                var t = new URL(String(url), location.href);
+                this.__uzReq = /^https?:$/.test(t.protocol) ? { m: String(method).toUpperCase(), t: t } : null;
+            } catch (e) { this.__uzReq = null; }
+            return open.apply(this, arguments);
+        };
+        X.send = function () {
+            var x = this, r = x.__uzReq, began = Date.now();
+            if (r && uz.log) {
+                x.addEventListener('loadend', function () {
+                    try {
+                        var h = r.t.hostname;
+                        var local = /^(192.168.|10.|169.254.|172.(1[6-9]|2d|3[01]).)/.test(h);
+                        var line = r.m + ' ' + r.t.origin + r.t.pathname + ' -> ' + (x.status || 'FAILED') +
+                            ', ' + (Date.now() - began) + ' ms';
+                        // What the inverter answered helps with faults; cloud answers hold account data.
+                        if (local && x.status) {
+                            var text = '';
+                            try { text = String(x.responseText || ''); } catch (e) {}
+                            line += ': ' + (text.length > 200 ? text.substring(0, 200) + '...' : text);
+                        }
+                        uz.log(line);
+                    } catch (e) {}
+                });
+            }
+            return send.apply(this, arguments);
+        };
+    }
+
 
     function installHttp() {
         var RealXHR = w.XMLHttpRequest;
